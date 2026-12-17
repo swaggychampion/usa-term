@@ -157,14 +157,16 @@ button.row{cursor:pointer;min-height:64px}
 </section>
 
 <style>
-.cal{background:var(--sur);border-radius:18px;padding:10px 8px 12px 0;margin-top:14px;overflow-x:auto}
-.cal-in{display:grid;grid-template-columns:44px repeat(5,minmax(54px,1fr));min-width:320px}
+.cal{background:var(--sur);border-radius:18px;padding:10px 8px 14px 2px;margin-top:14px;overflow-x:auto}
+.cal-in{display:grid;grid-template-columns:52px repeat(5,minmax(52px,1fr));min-width:320px}
 .cal-h{font-size:12px;font-weight:600;color:var(--mut);text-align:center;padding:2px 0 8px}
 .cal-h.now{color:var(--acc)}
 .cal-ax{position:relative}
 .cal-ax span{position:absolute;right:5px;transform:translateY(-50%);font-size:10.5px;color:var(--mut);white-space:nowrap}
 .cal-col{position:relative;border-left:1px solid var(--line)}
-.cal-col i{position:absolute;left:0;right:0;border-top:1px dashed var(--line)}
+.cal-col i{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
+.cal-col i.c{border-top-style:dashed}
+.cal-ax span.c{color:var(--ink);font-weight:600}
 .cal-col.now{background-color:color-mix(in srgb,var(--acc) 6%,transparent)}
 .blk{position:absolute;left:2px;right:2px;border-radius:8px;padding:4px 5px;overflow:hidden;text-align:left;min-height:0;font-weight:600;font-size:12px;line-height:1.15;color:var(--ink);background:color-mix(in srgb,var(--cc) 24%,var(--sur));box-shadow:inset 3px 0 0 var(--cc);display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;width:auto}
 .blk.sm{font-size:10.5px;padding:2px 5px;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
@@ -583,15 +585,17 @@ function ttView(){
   $('ttEmpty').innerHTML=cl.length?'':'<div class="soft">No classes yet. Add them below, or send Claude your Schedule Builder list and it\u2019ll fill this in.</div>';
   if(!cl.length){$('tt').innerHTML='';return}
   const days=DAYS.map(d=>mergedOn(d[0]));
-  let lo=Math.min(8*60,...cl.map(i=>mins(i.start))),hi=Math.max(19*60,...cl.map(i=>mins(i.end)));
+  let lo=Math.min(8*60,...cl.map(i=>mins(i.start))),hi=Math.max(18*60,...cl.map(i=>mins(i.end)));
   lo=Math.floor(lo/60)*60;hi=Math.ceil(hi/60)*60;
   const HR=54,px=m=>(m-lo)/60*HR,H=px(hi);
-  const marks=[...new Set(days.flat().flatMap(b=>[mins(b.start),mins(b.end)]).concat([hi]))].sort((a,b)=>a-b);
+  const cm=[...new Set(days.flat().flatMap(b=>[mins(b.start),mins(b.end)]))];
+  const hrs=[];for(let m=lo;m<=hi;m+=60)if(!cm.some(c=>c!==m&&Math.abs(c-m)<20))hrs.push(m);
+  const marks=[...new Set(cm.concat(hrs))].sort((a,b)=>a-b);
   const lab=m=>{const h=Math.floor(m/60),mm=m%60;return ((h%12)||12)+(mm?':'+pad(mm):'')+(h<12?'am':'pm')};
   let ax='',lines='';
-  marks.forEach(m=>{ax+='<span style="top:'+px(m)+'px">'+lab(m)+'</span>';lines+='<i style="top:'+px(m)+'px"></i>'});
+  marks.forEach(m=>{const c=cm.includes(m);ax+='<span'+(c?' class="c"':'')+' style="top:'+px(m)+'px">'+lab(m)+'</span>';lines+='<i'+(c?' class="c"':'')+' style="top:'+px(m)+'px"></i>'});
   const cols=days.map((bl,ix)=>'<div class="cal-col'+(td===ix+1?' now':'')+'" style="height:'+H+'px">'+lines+bl.map(b=>{const top=px(mins(b.start)),h=Math.max(18,px(mins(b.end))-top-2);return '<button class="blk" data-info="cls:'+esc(b.ids.join(','))+'" style="--cc:'+courseColor(b.title)+';top:'+top+'px;height:'+h+'px" aria-label="'+esc(b.title)+', '+t12(b.start)+' to '+t12(b.end)+'">'+esc(b.title)+'</button>'}).join('')+'</div>').join('');
-  $('tt').innerHTML='<div class="cal"><div class="cal-in"><div></div>'+DAYS.map((d,ix)=>'<div class="cal-h'+(td===ix+1?' now':'')+'">'+d[1]+'</div>').join('')+'<div class="cal-ax" style="height:'+H+'px">'+ax+'</div>'+cols+'</div></div><p class="mut" style="margin:8px 2px 0;font-size:13px">Times on the left are when your classes start and end. Tap a block for details.</p>';
+  $('tt').innerHTML='<div class="cal"><div class="cal-in"><div></div>'+DAYS.map((d,ix)=>'<div class="cal-h'+(td===ix+1?' now':'')+'">'+d[1]+'</div>').join('')+'<div class="cal-ax" style="height:'+H+'px">'+ax+'</div>'+cols+'</div></div><p class="mut" style="margin:8px 2px 0;font-size:13px">Bold times are when your classes start and end. Tap a block for details.</p>';
 }
 function buildCats(){
   $('catBud').innerHTML=CATS.map(c=>'<div class="cb" id="cb-'+c+'"><h3>'+c+'</h3><input type="number" min="0" step="1" inputmode="numeric" placeholder="US$ planned" aria-label="'+c+' planned, US dollars" data-cat="'+c+'" id="cat-'+c+'"><div class="meter"><i></i></div><p></p></div>').join('');
