@@ -588,7 +588,7 @@ function ttView(){
   let lo=Math.min(8*60,...cl.map(i=>mins(i.start))),hi=Math.max(18*60,...cl.map(i=>mins(i.end)));
   lo=Math.floor(lo/60)*60;hi=Math.ceil(hi/60)*60;
   const HR=54,px=m=>(m-lo)/60*HR,H=px(hi);
-  const cm=[...new Set(days.flat().map(b=>mins(b.start)))].filter(m=>m%60);
+  const cm=[...new Set(days.flat().map(b=>mins(b.start)))].filter(m=>m%60>=20&&m%60<=40);
   const hrs=[];for(let m=lo;m<=hi;m+=60)hrs.push(m);
   const marks=[...new Set(cm.concat(hrs))].sort((a,b)=>a-b);
   const pos=marks.map(px),lp=pos.slice();for(let k=1;k<lp.length;k++){const gap=lp[k]-lp[k-1];if(gap<13){const d=(13-gap)/2;lp[k-1]-=d;lp[k]+=d}}
