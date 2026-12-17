@@ -157,7 +157,17 @@ button.row{cursor:pointer;min-height:64px}
 </section>
 
 <style>
-.tt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
+.cal{background:var(--sur);border-radius:18px;padding:10px 8px 12px 0;margin-top:14px;overflow-x:auto}
+.cal-in{display:grid;grid-template-columns:38px repeat(5,minmax(56px,1fr));min-width:320px}
+.cal-h{font-size:12px;font-weight:600;color:var(--mut);text-align:center;padding:2px 0 8px}
+.cal-h.now{color:var(--acc)}
+.cal-ax{position:relative}
+.cal-ax span{position:absolute;right:6px;transform:translateY(-50%);font-size:11px;color:var(--mut);white-space:nowrap}
+.cal-col{position:relative;border-left:1px solid var(--line);background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px var(--hr))}
+.cal-col.now{background-color:color-mix(in srgb,var(--acc) 6%,transparent)}
+.blk{position:absolute;left:2px;right:2px;border-radius:8px;padding:4px 5px;overflow:hidden;text-align:left;min-height:0;font-weight:600;font-size:12px;line-height:1.15;color:var(--ink);background:color-mix(in srgb,var(--cc) 24%,var(--sur));box-shadow:inset 3px 0 0 var(--cc);display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;width:auto}
+.blk.sm{font-size:10.5px;padding:2px 5px;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.blk small{display:block;font-weight:400;font-size:10.5px;color:var(--mut);margin-top:1px}
 .day{background:var(--sur);border-radius:16px;padding:12px}
 .day.now{box-shadow:inset 0 0 0 1.5px var(--acc)}
 .day h3{font-size:14px;color:var(--mut);font-weight:500;margin-bottom:4px}
@@ -167,11 +177,11 @@ button.row{cursor:pointer;min-height:64px}
 .days label{display:flex;align-items:center;gap:6px;background:var(--soft);border-radius:12px;padding:0 12px;min-height:44px;color:var(--ink);font-size:15px}
 .days input{width:auto;min-height:0;accent-color:var(--acc)}
 .soft{background:var(--sur);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14px;color:var(--mut)}
-@media(max-width:640px){.tt{grid-template-columns:minmax(0,1fr)}}
+
 </style>
 <section data-v="timetable" hidden>
   <div id="ttEmpty"></div>
-  <div id="tt" class="tt"></div>
+  <div id="tt"></div>
   <h2>Add a class</h2>
   <form id="fClass" class="card form">
     <label class="w">Course<input id="cTitle" required placeholder="Course code or name"></label>
@@ -559,13 +569,19 @@ function schedView(){
   document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',b.dataset.f===filt));
 }
 const DAYS=[['M','Mon'],['T','Tue'],['W','Wed'],['R','Thu'],['F','Fri']];
+const PAL=['#f08a3c','#4fb6e8','#8a6be0','#3fae5f','#e5534b','#efb21a','#2fa57a','#3b7ae0'];
+const mins=t=>{const p=String(t||'0:0').split(':').map(Number);return p[0]*60+(p[1]||0)};
+function courseColor(title){const codes=[...new Set(items('class').map(i=>i.title))].sort();return PAL[Math.max(0,codes.indexOf(title))%PAL.length]}
 function ttView(){
-  const td=new Date().getDay(),n=items('class').length;
-  $('ttEmpty').innerHTML=n?'':'<div class="soft">No classes yet. Add them below, or send Claude your Schedule Builder list and it\u2019ll fill this in.</div>';
-  $('tt').innerHTML=DAYS.map((d,ix)=>{
-    const xs=classesOn(d[0]);
-    return '<div class="day'+(td===ix+1?' now':'')+'"><h3>'+d[1]+'</h3>'+(xs.length?xs.map(i=>'<div class="cls"><div><b>'+esc(i.title)+'</b><span>'+t12(i.start)+' \u2013 '+t12(i.end)+[i.type,i.room].filter(Boolean).map(x=>' · '+esc(x)).join('')+'</span></div><button class="del" data-del="'+esc(i.id)+'" aria-label="Delete '+esc(i.title)+'">\u00d7</button></div>').join(''):'<p class="mut" style="margin:0">Free</p>')+'</div>';
-  }).join('');
+  const td=new Date().getDay(),cl=items('class');
+  $('ttEmpty').innerHTML=cl.length?'':'<div class="soft">No classes yet. Add them below, or send Claude your Schedule Builder list and it\u2019ll fill this in.</div>';
+  if(!cl.length){$('tt').innerHTML='';return}
+  let lo=Math.min(8*60,...cl.map(i=>mins(i.start))),hi=Math.max(17*60,...cl.map(i=>mins(i.end)));
+  lo=Math.floor(lo/60)*60;hi=Math.ceil(hi/60)*60;
+  const HR=54,px=m=>(m-lo)/60*HR,H=px(hi);
+  let ax='';for(let m=lo;m<=hi;m+=60){const h=m/60;ax+='<span style="top:'+px(m)+'px">'+((h%12)||12)+(h<12?'am':'pm')+'</span>'}
+  const cols=DAYS.map((d,ix)=>'<div class="cal-col'+(td===ix+1?' now':'')+'" style="height:'+H+'px">'+classesOn(d[0]).map(i=>{const top=px(mins(i.start)),h=Math.max(18,px(mins(i.end))-top-2);return '<button class="blk'+(h<30?' sm':'')+'" data-info="cls:'+esc(i.id)+'" style="--cc:'+courseColor(i.title)+';top:'+top+'px;height:'+h+'px" aria-label="'+esc(i.title)+' '+esc(i.type||'')+', '+t12(i.start)+' to '+t12(i.end)+'">'+esc(i.title)+(h>=40?'<small>'+t12(i.start).replace(' ','')+'</small>':'')+'</button>'}).join('')+'</div>').join('');
+  $('tt').innerHTML='<div class="cal"><div class="cal-in" style="--hr:'+HR+'px"><div></div>'+DAYS.map((d,ix)=>'<div class="cal-h'+(td===ix+1?' now':'')+'">'+d[1]+'</div>').join('')+'<div class="cal-ax" style="height:'+H+'px">'+ax+'</div>'+cols+'</div></div>';
 }
 function buildCats(){
   $('catBud').innerHTML=CATS.map(c=>'<div class="cb" id="cb-'+c+'"><h3>'+c+'</h3><input type="number" min="0" step="1" inputmode="numeric" placeholder="US$ planned" aria-label="'+c+' planned, US dollars" data-cat="'+c+'" id="cat-'+c+'"><div class="meter"><i></i></div><p></p></div>').join('');
@@ -596,7 +612,18 @@ const HEART='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.
 function bkCard(key,area,name,pick){const sv=!!S.ticks[key];return '<div class="bk"><button class="bkb" data-info="'+key+'"><span class="area">'+area+'</span><b>'+name+(pick?'<span class="pick">Don\u2019t miss</span>':'')+'</b></button><button class="heart" data-save="'+key+'" aria-pressed="'+sv+'" aria-label="Save '+name+'">'+HEART+'</button></div>'}
 const tripCard=x=>bkCard('tr-'+x.id,x.area,x.name,!x.mine);
 const foodCard=x=>bkCard('fd-'+x.id,x.city+(x.near?' \u00b7 near you':''),x.name,false);
+function classHtml(id){
+  const i=S.items[id];if(!i)return '';
+  const dn={M:'Mon',T:'Tue',W:'Wed',R:'Thu',F:'Fri'};
+  const days=String(i.days||'').split('').map(c=>dn[c]).filter(Boolean).join(', ');
+  const online=/online/i.test(i.room||'');
+  return '<div class="sh-top"><span class="tag" style="margin:0;background:color-mix(in srgb,'+courseColor(i.title)+' 24%,var(--sur));color:var(--ink)">'+esc(i.type||'Class')+'</span><button class="x" id="shClose" aria-label="Close">\u00d7</button></div>'
+   +'<h2 id="shTitle">'+esc(i.title)+'</h2><p class="when">'+esc(days)+' \u00b7 '+t12(i.start)+' \u2013 '+t12(i.end)+'</p>'
+   +'<dl><dt>Location</dt><dd>'+(i.room?esc(i.room)+(online?'':'<br><a href="'+esc(mapUrl(i.room+', UC Davis'))+'" target="_blank" rel="noopener">Open in Maps</a>'):'<span class="mut">Not set</span>')+'</dd></dl>'
+   +'<div class="sh-act"><button class="ghost" data-del="'+esc(i.id)+'">Remove this class</button></div>';
+}
 function infoHtml(){
+  if(info.startsWith('cls:'))return classHtml(info.slice(4));
   const key=info,isT=key.startsWith('tr-'),id=key.slice(3),x=(isT?TRIPS:FOOD).find(y=>y.id===id);
   if(!x)return '';
   const sv=!!S.ticks[key];
@@ -678,7 +705,7 @@ document.addEventListener('click',e=>{
   const ev=t.closest('[data-ev]');if(ev){openSheet(ev.dataset.ev);return}
   const hr=t.closest('.row.hunt');if(hr&&!t.closest('label.chk')&&!t.closest('[data-del]')){const cb=hr.querySelector('[data-got]');if(cb)cb.click();return}
   const inf=t.closest('[data-info]');if(inf){openInfo(inf.dataset.info);return}
-  const del=t.closest('[data-del]');if(del){put('items',del.dataset.del,null);return}
+  const del=t.closest('[data-del]');if(del){if(info&&info.startsWith('cls:'))closeSheet();put('items',del.dataset.del,null);return}
   const ch=t.closest('#chips button');if(ch){filt=ch.dataset.f;schedView();return}
   const tc=t.closest('#tchips button');if(tc){tfilt=tc.dataset.t;bucketView();return}
   const sv=t.closest('[data-save]');if(sv){const id=sv.dataset.save;put('ticks',id,S.ticks[id]?null:{id,done:true});return}
