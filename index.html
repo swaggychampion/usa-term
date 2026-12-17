@@ -588,14 +588,15 @@ function ttView(){
   let lo=Math.min(8*60,...cl.map(i=>mins(i.start))),hi=Math.max(18*60,...cl.map(i=>mins(i.end)));
   lo=Math.floor(lo/60)*60;hi=Math.ceil(hi/60)*60;
   const HR=54,px=m=>(m-lo)/60*HR,H=px(hi);
-  const cm=[...new Set(days.flat().flatMap(b=>[mins(b.start),mins(b.end)]))];
-  const hrs=[];for(let m=lo;m<=hi;m+=60)if(!cm.some(c=>c!==m&&Math.abs(c-m)<20))hrs.push(m);
+  const cm=[...new Set(days.flat().map(b=>mins(b.start)))].filter(m=>m%60);
+  const hrs=[];for(let m=lo;m<=hi;m+=60)hrs.push(m);
   const marks=[...new Set(cm.concat(hrs))].sort((a,b)=>a-b);
+  const pos=marks.map(px),lp=pos.slice();for(let k=1;k<lp.length;k++){const gap=lp[k]-lp[k-1];if(gap<13){const d=(13-gap)/2;lp[k-1]-=d;lp[k]+=d}}
   const lab=m=>{const h=Math.floor(m/60),mm=m%60;return ((h%12)||12)+(mm?':'+pad(mm):'')+(h<12?'am':'pm')};
   let ax='',lines='';
-  marks.forEach(m=>{const c=cm.includes(m);ax+='<span'+(c?' class="c"':'')+' style="top:'+px(m)+'px">'+lab(m)+'</span>';lines+='<i'+(c?' class="c"':'')+' style="top:'+px(m)+'px"></i>'});
+  marks.forEach((m,k)=>{const c=cm.includes(m);ax+='<span'+(c?' class="c"':'')+' style="top:'+lp[k]+'px">'+lab(m)+'</span>';lines+='<i'+(c?' class="c"':'')+' style="top:'+px(m)+'px"></i>'});
   const cols=days.map((bl,ix)=>'<div class="cal-col'+(td===ix+1?' now':'')+'" style="height:'+H+'px">'+lines+bl.map(b=>{const top=px(mins(b.start)),h=Math.max(18,px(mins(b.end))-top-2);return '<button class="blk" data-info="cls:'+esc(b.ids.join(','))+'" style="--cc:'+courseColor(b.title)+';top:'+top+'px;height:'+h+'px" aria-label="'+esc(b.title)+', '+t12(b.start)+' to '+t12(b.end)+'">'+esc(b.title)+'</button>'}).join('')+'</div>').join('');
-  $('tt').innerHTML='<div class="cal"><div class="cal-in"><div></div>'+DAYS.map((d,ix)=>'<div class="cal-h'+(td===ix+1?' now':'')+'">'+d[1]+'</div>').join('')+'<div class="cal-ax" style="height:'+H+'px">'+ax+'</div>'+cols+'</div></div><p class="mut" style="margin:8px 2px 0;font-size:13px">Bold times are when your classes start and end. Tap a block for details.</p>';
+  $('tt').innerHTML='<div class="cal"><div class="cal-in"><div></div>'+DAYS.map((d,ix)=>'<div class="cal-h'+(td===ix+1?' now':'')+'">'+d[1]+'</div>').join('')+'<div class="cal-ax" style="height:'+H+'px">'+ax+'</div>'+cols+'</div></div><p class="mut" style="margin:8px 2px 0;font-size:13px">Bold times are when classes start. Tap a block for the full times and location.</p>';
 }
 function buildCats(){
   $('catBud').innerHTML=CATS.map(c=>'<div class="cb" id="cb-'+c+'"><h3>'+c+'</h3><input type="number" min="0" step="1" inputmode="numeric" placeholder="US$ planned" aria-label="'+c+' planned, US dollars" data-cat="'+c+'" id="cat-'+c+'"><div class="meter"><i></i></div><p></p></div>').join('');
