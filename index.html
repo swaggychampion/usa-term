@@ -168,7 +168,7 @@ button.row{cursor:pointer;min-height:64px}
 .cal-col i.c{border-top-style:dashed}
 .cal-ax span.c{color:var(--ink);font-weight:600}
 .cal-col.now{background-color:color-mix(in srgb,var(--acc) 6%,transparent)}
-.blk{position:absolute;left:2px;right:2px;border-radius:8px;padding:4px 5px;overflow:hidden;text-align:left;min-height:0;font-weight:600;font-size:12px;line-height:1.15;color:#1f1d1a;background:color-mix(in srgb,var(--cc) 62%,#fff);box-shadow:inset 4px 0 0 var(--cc);display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;width:auto}
+.blk{position:absolute;left:2px;right:2px;border-radius:8px;padding:4px 5px;overflow:hidden;text-align:left;min-height:0;font-weight:600;font-size:12px;line-height:1.15;color:#1f1d1a;background:color-mix(in srgb,var(--cc) 84%,#fff);box-shadow:inset 4px 0 0 color-mix(in srgb,var(--cc) 80%,#000);display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;width:auto}
 .blk.sm{font-size:10.5px;padding:2px 5px;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 .blk small{display:block;font-weight:400;font-size:10.5px;color:#4a463f;margin-top:1px}
 .day{background:var(--sur);border-radius:16px;padding:12px}
@@ -633,7 +633,7 @@ function classHtml(ids){
   const dd=x=>String(x.days||'').split('').map(c=>dn[c]).filter(Boolean).join(', ');
   const rooms=[...new Set(parts.map(x=>x.room).filter(Boolean))];
   const loc=rooms.length?rooms.map(r=>esc(r)+(/online/i.test(r)?'':'<br><a href="'+esc(mapUrl(r+', UC Davis'))+'" target="_blank" rel="noopener">Open in Maps</a>')).join('<br>'):'<span class="mut">Not set</span>';
-  return '<div class="sh-top"><span class="tag" style="margin:0;background:color-mix(in srgb,'+courseColor(i.title)+' 62%,#fff);color:#1f1d1a">'+esc(dd(i))+'</span><button class="x" id="shClose" aria-label="Close">\u00d7</button></div>'
+  return '<div class="sh-top"><span class="tag" style="margin:0;background:color-mix(in srgb,'+courseColor(i.title)+' 84%,#fff);color:#1f1d1a">'+esc(dd(i))+'</span><button class="x" id="shClose" aria-label="Close">\u00d7</button></div>'
    +'<h2 id="shTitle">'+esc(i.title)+'</h2><p class="when">'+t12(parts[0].start)+' \u2013 '+t12(parts[parts.length-1].end)+'</p>'
    +'<dl>'+parts.map(x=>'<dt>'+esc(x.type||'Class')+'</dt><dd>'+t12(x.start)+' \u2013 '+t12(x.end)+'</dd>').join('')+'<dt>Location</dt><dd>'+loc+'</dd></dl>'
    +'<div class="sh-act"><button class="ghost" data-delmany="'+esc(parts.map(x=>x.id).join(','))+'">Remove this class</button></div>';
