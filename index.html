@@ -95,6 +95,8 @@ button.ghost{background:var(--soft);color:var(--ink)}
   <h2 class="big2" id="cdBig"></h2>
   <h2>Key dates</h2>
   <div class="kd" id="keyDates"></div>
+  <h2>Holidays and breaks</h2>
+  <div class="kd" id="holidays"></div>
   <h2>Your exchange</h2>
   <div class="kd">
     <div><b>University</b><span>UC Davis, Winter 2027</span></div>
@@ -112,7 +114,7 @@ button.ghost{background:var(--soft);color:var(--ink)}
   </div>
   <div class="acts">
     <button class="ghost" id="exportBtn" type="button">Download backup</button>
-    <label class="ghost btnlike">Import data<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+    <label class="ghost btnlike">Import data<input type="file" id="importFile" hidden></label>
     <button class="ghost" id="signOutBtn" type="button">Sign out</button>
   </div>
   <p class="mut" id="importMsg"></p>
@@ -391,7 +393,7 @@ const t12=t=>{if(!t)return '';const p=t.split(':').map(Number);return ((p[0]%12)
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const mapUrl=a=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a);
 
-const CLASS='2027-01-04';let FLY='2027-01-03',LEAVE='2027-03-19';
+const CLASS='2027-01-04';let FLY='',LEAVE='';
 const FIX=[
 {id:'f1',date:'2026-12-18',time:'06:00',title:'Schedule adjustment opens',place:'Runs to 8 Feb',k:'school'},
 {id:'f5',date:'2027-01-04',title:'Classes start',place:'Winter quarter begins',k:'school'},
@@ -472,7 +474,7 @@ function lsSave(){try{localStorage.setItem(LSK,JSON.stringify(S))}catch(e){}}
 const dref=path=>FB.doc(fs,'users',uid,...path.split('/'));
 function sync(path,obj){
   if(LOCAL||!fs||!uid){lsSave();return}
-  const p=obj?FB.setDoc(dref(path),obj):FB.deleteDoc(dref(path));
+  const p=obj?(path==='settings/main'?FB.setDoc(dref(path),obj,{merge:true}):FB.setDoc(dref(path),obj)):FB.deleteDoc(dref(path));
   p.catch(e=>{if(e&&e.code==='permission-denied'){denied=true;status('This Google account isn\u2019t allowed to use this app.')}else status('Couldn\u2019t save that change: '+(e&&e.code||'error'))});
   showSync();
 }
@@ -518,14 +520,17 @@ function homeView(){
   const t=today(),now=new Date(),up=evs().filter(e=>e.date>=t);
   $('cdDate').textContent=DOWL[now.getDay()]+', '+now.getDate()+' '+MONL[now.getMonth()];
   let big;
-  if(t<FLY){const n=daysTo(FLY);big=n===1?'1 day until you fly':n+' days until you fly'}
+  if(!FLY||!LEAVE)big='Add your dates in Information';
+  else if(t<FLY){const n=daysTo(FLY);big=n===1?'1 day until you fly':n+' days until you fly'}
   else if(t===FLY)big='Flying out today';
   else if(t<CLASS){const n=daysTo(CLASS);big=n===1?'Classes start tomorrow':n+' days until classes'}
-  else if(t<=LEAVE){const n=daysTo(LEAVE);big=n+' days left in the US'}
+  else if(t<=LEAVE){const n=daysTo(LEAVE);big=n===1?'1 day left in the US':n+' days left in the US'}
   else big='Welcome home';
   $('cdBig').textContent=big;$('tInfo').textContent=big.replace(' until you fly',' to take-off').replace(' until classes',' to classes');
   const KD=[['Fly out',FLY],['Classes start',CLASS],['Add / drop deadline','2027-01-15'],['Last day of classes','2027-03-12'],['Finals','2027-03-15','15 \u2013 19 Mar'],['Leave the US by',LEAVE]];
-  $('keyDates').innerHTML=KD.map(k=>{const p=parse(k[1]),x=daysTo(k[1]);return '<div><b>'+k[0]+'</b><span>'+(k[2]||p.getDate()+' '+MON[p.getMonth()])+' \u00b7 '+(x>0?'in '+x+'d':x===0?'today':'done')+'</span></div>'}).join('');
+  $('keyDates').innerHTML=KD.map(k=>{if(!k[1])return '<div><b>'+k[0]+'</b><span>Not set</span></div>';const p=parse(k[1]),x=daysTo(k[1]);return '<div><b>'+k[0]+'</b><span>'+(k[2]||p.getDate()+' '+MON[p.getMonth()])+' \u00b7 '+(x>0?'in '+x+'d':x===0?'today':'done')+'</span></div>'}).join('');
+  const HOL=[['Christmas','2026-12-25','UC holiday'],['New Year\u2019s Day','2027-01-01','UC holiday'],['Martin Luther King Jr. Day','2027-01-18','No classes'],['Lunar New Year','2027-02-06','Saturday, not a US holiday'],['Presidents\u2019 Day','2027-02-15','No classes'],['Spring break','2027-03-20','20 \u2013 28 Mar, after finals'],['Cesar Chavez Day','2027-03-26','UC holiday, during spring break']];
+  $('holidays').innerHTML=HOL.map(h=>{const p=parse(h[1]),x=daysTo(h[1]);return '<div><b>'+h[0]+'</b><span>'+DOW[p.getDay()]+' '+p.getDate()+' '+MON[p.getMonth()]+' \u00b7 '+h[2]+(x<0?' \u00b7 done':'')+'</span></div>'}).join('');
   $('alert').innerHTML=t<='2027-01-03'?'<p class="note">Unitrans buses run weekends only until 3 Jan, with none on 24, 25, 31 Dec or 1 Jan.</p>':'';
   $('tSched').textContent=up.length?up[0].title:'Nothing coming up';
   const nc=items('class').length;
@@ -539,6 +544,8 @@ function homeView(){
   const all=CHK.reduce((s,g)=>s+g[1].length,0)+items('todo').length,dn=CHK.reduce((s,g)=>s+g[1].filter(x=>S.ticks[x[0]]).length,0)+items('todo').filter(i=>i.done).length;
   $('tTodo').textContent=dn+' of '+all+' done';
   const L=LET[now.getDay()],tc=L&&t>=CLASS&&t<='2027-03-12'?classesOn(L):[];
+  const empty=got&&!LOCAL&&!Object.keys(S.items).length;
+  $('alert').innerHTML=(empty?'<p class="note">No data yet. Go to <a href="#info">Information</a> and tap Import data to load your file.</p>':'')+$('alert').innerHTML;
   $('todayCls').innerHTML=tc.length?'<h2>Today\u2019s classes</h2><div class="list">'+tc.map(i=>'<div class="row" style="grid-template-columns:84px minmax(0,1fr)"><div class="dt" style="text-align:left"><b style="font-size:16px">'+t12(i.start)+'</b>to '+t12(i.end)+'</div><div><h3>'+esc(i.title)+'</h3><div class="mut">'+[i.type,i.room].filter(Boolean).map(esc).join(' · ')+'</div></div></div>').join('')+'</div>':'';
   $('nextList').innerHTML=up.slice(0,4).map(qRow).join('')||'<p class="mut">Nothing coming up.</p>';
 }
@@ -616,10 +623,9 @@ function huntView(){
     const hs=all.filter(i=>gOf(i)===g).sort((a,b)=>(a.got?1:0)-(b.got?1:0)||(a.created||0)-(b.created||0));
     if(!hs.length&&!ALWAYS.includes(g))return '';
     const left=hs.filter(i=>!i.got).length;
-    return '<details class="grp" data-g="'+esc(g)+'"'+(openG.has(g)?' open':'')+'><summary><span>'+esc(g)+'</span><em>'+(hs.length?(left?left+' to find':'All found'):'')+'</em></summary>'+(hs.length?'<div class="list">'+hs.map(i=>'<div class="row hunt'+(i.got?' got':'')+'"><label class="chk"><input type="checkbox" data-got="'+esc(i.id)+'"'+(i.got?' checked':'')+' aria-label="Got '+esc(i.name)+'"></label><div><h3>'+esc(i.name)+'</h3>'+([i.spec,i.where].filter(Boolean).length?'<div class="mut">'+[i.spec,i.where].filter(Boolean).map(esc).join(' · ')+'</div>':'')+(+i.max?'<span class="tag">Max US$'+esc(i.max)+' \u2248 S$'+Math.round(i.max*r)+'</span>':'')+'</div><button class="del" data-del="'+esc(i.id)+'" aria-label="Delete '+esc(i.name)+'">\u00d7</button></div>').join('')+'</div>':'')+'</details>';
+    return '<details class="grp" data-g="'+esc(g)+'"'+(openG.has(g)?' open':'')+'><summary><span>'+esc(g)+'</span><em>'+(hs.length?(left?left+' to find':'All found'):'')+'</em></summary>'+(hs.length?'<div class="list">'+hs.map(i=>'<div class="row hunt'+(i.got?' got':'')+'"><label class="chk"><input type="checkbox" data-got="'+esc(i.id)+'"'+(i.got?' checked':'')+' aria-label="Got '+esc(i.name)+'"></label><div><h3>'+esc(i.name)+'</h3>'+([i.spec,i.where].filter(Boolean).length?'<div class="mut">'+[i.spec,i.where].filter(Boolean).map(esc).join(' · ')+'</div>':'')+(+i.max?'<span class="tag">Max US$'+esc(i.max)+' \u2248 S$'+Math.round(i.max*r)+'</span>':'')+'</div><button class="del" data-del="'+esc(i.id)+'" aria-label="Delete '+esc(i.name)+'">\u00d7</button></div>').join('')+'</div>':'<p class="mut" style="margin:0;padding:0 18px 14px">Nothing here yet.</p>')+'</details>';
   }).join('');
 }
-document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('grp')){d.open?openG.add(d.dataset.g):openG.delete(d.dataset.g)}},true);
 function todoView(){
   $('chk').innerHTML=CHK.map(g=>{const n=g[1].filter(x=>S.ticks[x[0]]).length;return '<h2>'+g[0]+' <span class="mut">'+n+'/'+g[1].length+'</span></h2><div class="list">'+g[1].map(x=>'<label class="tick'+(S.ticks[x[0]]?' done':'')+'"><input type="checkbox" data-tick="'+x[0]+'"'+(S.ticks[x[0]]?' checked':'')+'><span>'+x[1]+'</span></label>').join('')+'</div>'}).join('');
   const ts=items('todo').sort((a,b)=>(a.done?1:0)-(b.done?1:0)||(a.created||0)-(b.created||0));
@@ -656,7 +662,7 @@ function startEdit(){
   editing=true;sheetView();$('eTime').focus();
 }
 
-function render(){FLY=S.set.fly||'2027-01-03';LEAVE=S.set.leave||'2027-03-19';homeInfo();homeView();schedView();ttView();budgetView();bucketView();huntView();todoView();sheetView()}
+function render(){FLY=S.set.fly||'';LEAVE=S.set.leave||'';homeInfo();homeView();schedView();ttView();budgetView();bucketView();huntView();todoView();sheetView()}
 
 const VIEWS=['home','schedule','timetable','budget','bucket','hunt','todo','around','info'];
 function route(){
@@ -668,6 +674,7 @@ addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 
 document.addEventListener('click',e=>{
   const t=e.target;
+  const sm=t.closest('.grp > summary');if(sm){e.preventDefault();const g=sm.parentElement.dataset.g;openG.has(g)?openG.delete(g):openG.add(g);huntView();return}
   const ev=t.closest('[data-ev]');if(ev){openSheet(ev.dataset.ev);return}
   const hr=t.closest('.row.hunt');if(hr&&!t.closest('label.chk')&&!t.closest('[data-del]')){const cb=hr.querySelector('[data-got]');if(cb)cb.click();return}
   const inf=t.closest('[data-info]');if(inf){openInfo(inf.dataset.info);return}
@@ -768,8 +775,13 @@ $('importFile').addEventListener('change',async e=>{
     for(const col of ['items','ticks','ev'])for(const [id,v] of Object.entries(d[col]||{}))ops.push([col+'/'+id,Object.assign({},v,{id})]);
     if(d.settings)ops.push(['settings/main',d.settings]);
     if(LOCAL||!fs||!uid){for(const [p,v] of ops){const [c,id]=p.split('/');if(c==='settings')S.set=Object.assign(S.set,v);else S[c][id]=v}lsSave();render()}
-    else{for(let i=0;i<ops.length;i+=400){const b=FB.writeBatch(fs);ops.slice(i,i+400).forEach(([p,v])=>b.set(dref(p),v,{merge:true}));b.commit().catch(err=>{msg.textContent='Import failed: '+(err.code||err.message)})}}
-    msg.textContent='Imported '+ops.length+' records.';
+    else{
+      msg.textContent=navigator.onLine?'Importing '+ops.length+' records\u2026':'You\u2019re offline. The import is saved on this phone and will upload when you\u2019re back online.';
+      const commits=[];
+      for(let i=0;i<ops.length;i+=400){const b=FB.writeBatch(fs);ops.slice(i,i+400).forEach(([p,v])=>b.set(dref(p),v,{merge:true}));commits.push(b.commit())}
+      Promise.all(commits).then(()=>{msg.textContent='Done. Imported '+ops.length+' records and saved them to your account.'}).catch(err=>{msg.textContent=err&&err.code==='permission-denied'?'Import blocked: this Google account isn\u2019t allowed by the database rules. Check the email in the Firestore rules.':'Import failed: '+(err&&err.code||err&&err.message||'error')});
+    }
+    if(LOCAL)msg.textContent='Imported '+ops.length+' records.';
   }catch(err){msg.textContent='That file couldn\u2019t be read: '+err.message}
   e.target.value='';
 });
