@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>USA term</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161615" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#161615);--sur:light-dark(#fff,#1f1f1d);--soft:light-dark(#efede7,#282825);--ink:light-dark(#2a2926,#e9e7e2);--mut:light-dark(#86827a,#9c988f);--line:light-dark(#e9e6df,#2e2d2a);--acc:light-dark(#5f7f6b,#9cbca7);--accs:light-dark(#e7efe9,#243029);--warn:light-dark(#b4553f,#e8957f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:600;line-height:1.2;margin:0;letter-spacing:-.01em}
+h2{font-size:18px;margin:32px 0 12px}
+main{max-width:860px;margin:0 auto;padding:0 18px 48px}
+a{color:var(--acc)}
+.card{background:var(--sur);border-radius:18px;padding:16px}
+.mut{color:var(--mut);font-size:14px}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+input,select{background:var(--soft);border:1px solid transparent;border-radius:12px;padding:10px 12px;min-height:44px;width:100%}
+input:focus,select:focus{border-color:var(--acc);outline:none}
+button{min-height:44px;border-radius:12px;border:0;padding:0 16px;cursor:pointer;background:var(--acc);color:light-dark(#fff,#142019);font-weight:500}
+button.ghost{background:var(--soft);color:var(--ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bar .in{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:4px;padding:6px 8px}
+.bar a{color:var(--ink);text-decoration:none;font-size:26px;line-height:1;width:44px;height:44px;display:grid;place-items:center;border-radius:12px}
+.bar h1{font-size:19px}
+</style>
+<header class="bar" id="bar" hidden>
+  <div class="in"><a href="#home" aria-label="Back to home">&lsaquo;</a><h1 id="barT"></h1></div>
+</header>
+
+<style>
+.note{margin-top:18px;font-size:13px;line-height:1.45;color:light-dark(#7a9a82,#8fae97)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;background:var(--sur);border-radius:20px;padding:14px;color:var(--ink);text-decoration:none;min-height:124px;min-width:0}
+.tile .ic{flex:none;width:38px;height:38px;border-radius:11px;background:var(--c);display:grid;place-items:center;box-shadow:0 2px 6px color-mix(in srgb,var(--c) 30%,transparent);margin-bottom:auto}
+.tile svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile.info .ic{background:#fff;box-shadow:0 0 0 1px light-dark(#e6e3dc,#3a3936),0 2px 6px rgba(0,0,0,.06)}
+.tile.info svg{stroke:#6f6b64}
+.tile b{font-weight:600;font-size:16px;line-height:1.2;margin-top:12px;max-width:100%;overflow-wrap:anywhere}
+.tile span{font-size:13px;color:var(--mut);line-height:1.3;max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile:active{transform:scale(.98)}
+@media(min-width:680px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.quiet{margin-top:34px;opacity:.78}
+.quiet h2{font-size:14px;color:var(--mut);font-weight:500;margin:0 0 4px}
+.qrow{display:grid;grid-template-columns:minmax(0,1fr);gap:1px;width:100%;background:none;color:var(--ink);border-radius:0;border-bottom:1px solid var(--line);padding:12px 0;text-align:left;font-weight:400}
+.qrow:last-child{border-bottom:0}
+.qrow span{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qrow small{font-size:13px;color:var(--mut)}
+</style>
+<main>
+
+<section data-v="home">
+  <nav class="tiles" aria-label="Sections">
+    <a class="tile" href="#schedule" style="--c:#f08a3c"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div><b>Schedule</b><span id="tSched"></span></a>
+    <a class="tile" href="#timetable" style="--c:#4fb6e8"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M3.5 9h17M9.5 9v11M14.5 9v11"/></svg></div><b>Timetable</b><span id="tTT"></span></a>
+    <a class="tile" href="#budget" style="--c:#3fae5f"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M16.5 7.8c0-1.8-2-3.1-4.5-3.1s-4.5 1.3-4.5 3.1 2 2.7 4.5 3.2 4.5 1.4 4.5 3.3-2 3.2-4.5 3.2-4.5-1.3-4.5-3.1"/></svg></div><b>Budget</b><span id="tBud"></span></a>
+    <a class="tile" href="#bucket" style="--c:#3b7ae0"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 19l6-12 4 7 2-3 6 8z"/></svg></div><b>Bucket list</b><span id="tTravel"></span></a>
+    <a class="tile" href="#hunt" style="--c:#efb21a"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5.5 8h13l-1 12h-11z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></div><b>Wishlist</b><span id="tHunt"></span></a>
+    <a class="tile" href="#todo" style="--c:#2fa57a"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>To-do</b><span id="tTodo"></span></a>
+    <a class="tile" href="#around" style="--c:#e5534b"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20.5s6.5-5.6 6.5-11a6.5 6.5 0 0 0-13 0c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="9.5" r="2.2"/></svg></div><b>Getting around</b><span>Buses and trains</span></a>
+    <a class="tile info" href="#info"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg></div><b>Information</b><span id="tInfo"></span></a>
+  </nav>
+  <div id="todayCls"></div>
+  <div class="quiet"><h2>Coming up</h2><div id="nextList"></div></div>
+  <div id="alert"></div>
+</section>
+
+<style>
+.big2{font-size:clamp(30px,8vw,40px);font-weight:600;margin:22px 0 4px;letter-spacing:-.02em}
+.kd{display:grid;gap:8px;margin-top:8px}
+.kd div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;background:var(--sur);border-radius:14px;padding:12px 14px}
+.kd b{font-weight:500}.kd span{color:var(--mut);font-size:14px;text-align:right;overflow-wrap:anywhere}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.btnlike{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;background:var(--soft);color:var(--ink);font-weight:500;cursor:pointer;text-align:center;font-size:15px;padding:0 8px}
+.acts button{font-size:15px;padding:0 8px}
+@media(max-width:420px){.acts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section data-v="info" hidden>
+  <p class="mut" id="cdDate" style="margin:18px 0 0"></p>
+  <h2 class="big2" id="cdBig"></h2>
+  <h2>Key dates</h2>
+  <div class="kd" id="keyDates"></div>
+  <h2>Your exchange</h2>
+  <div class="kd">
+    <div><b>University</b><span>UC Davis, Winter 2027</span></div>
+    <div><b>Home</b><span id="infoHome">Not set</span></div>
+  </div>
+  <h2>Account and data</h2>
+  <div class="kd">
+    <div><b>Signed in as</b><span id="whoAmI">—</span></div>
+    <div><b>Sync</b><span id="syncState">—</span></div>
+  </div>
+  <div class="card form" style="margin-top:8px">
+    <label class="w">Home address<input id="homeAddr" placeholder="Street, city"></label>
+    <label>Fly out date<input id="flyDate" type="date"></label>
+    <label>Leave the US by<input id="leaveDate" type="date"></label>
+  </div>
+  <div class="acts">
+    <button class="ghost" id="exportBtn" type="button">Download backup</button>
+    <label class="ghost btnlike">Import data<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+    <button class="ghost" id="signOutBtn" type="button">Sign out</button>
+  </div>
+  <p class="mut" id="importMsg"></p>
+</section>
+
+<style>
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.chips button{background:var(--sur);color:var(--mut);border-radius:999px;font-size:14px;min-height:38px;padding:0 14px}
+.chips button.on{background:var(--ink);color:var(--bg)}
+.month{font-size:13px;color:var(--mut);margin:22px 0 8px}
+.list{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--sur);border-radius:16px;padding:12px 14px;width:100%;text-align:left;color:var(--ink);font-weight:400}
+button.row{cursor:pointer;min-height:64px}
+.row.past{opacity:.5}
+.dt{font-size:12px;line-height:1.15;color:var(--mut);text-align:center}
+.dt b{display:block;font-size:20px;font-weight:600;color:var(--ink);margin:1px 0}
+.row h3{font-size:16px;font-weight:500}
+.tag{display:inline-block;margin-top:4px;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--mut)}
+.chev{color:var(--mut);font-size:20px}
+.del{background:none;color:var(--mut);padding:0 10px;font-size:20px;font-weight:400}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.form label,.form legend{font-size:13px;color:var(--mut);display:grid;gap:4px}
+.form .w{grid-column:1/-1}
+</style>
+<section data-v="schedule" hidden>
+  <div class="chips" id="chips">
+    <button data-f="all" class="on">All</button><button data-f="trip">Trip</button><button data-f="school">School</button><button data-f="plan">My plans</button><button data-f="past">Past</button>
+  </div>
+  <div id="schedList"></div>
+  <h2 id="addPlanH">Add a plan</h2>
+  <form id="fPlan" class="card form">
+    <label class="w">What<input id="pTitle" required placeholder="Day trip, dinner, flight…"></label>
+    <label>Date<input id="pDate" type="date" required></label>
+    <label>Time<input id="pTime" type="time"></label>
+    <label class="w">Address<input id="pAddr" placeholder="Street address or place name"></label>
+    <label>Budget (USD)<input id="pBud" type="number" step="0.01" min="0" inputmode="decimal"></label>
+    <label>Notes<input id="pNote" placeholder="Booking ref, who's coming"></label>
+    <button class="w">Add plan</button>
+  </form>
+</section>
+
+<style>
+.tt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
+.day{background:var(--sur);border-radius:16px;padding:12px}
+.day.now{box-shadow:inset 0 0 0 1.5px var(--acc)}
+.day h3{font-size:14px;color:var(--mut);font-weight:500;margin-bottom:4px}
+.cls{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;background:var(--soft);border-radius:12px;padding:6px 0 6px 10px;margin-top:6px}
+.cls b{display:block;font-size:15px;font-weight:500}.cls span{font-size:13px;color:var(--mut)}
+.days{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.days label{display:flex;align-items:center;gap:6px;background:var(--soft);border-radius:12px;padding:0 12px;min-height:44px;color:var(--ink);font-size:15px}
+.days input{width:auto;min-height:0;accent-color:var(--acc)}
+.soft{background:var(--sur);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14px;color:var(--mut)}
+@media(max-width:640px){.tt{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section data-v="timetable" hidden>
+  <div id="ttEmpty"></div>
+  <div id="tt" class="tt"></div>
+  <h2>Add a class</h2>
+  <form id="fClass" class="card form">
+    <label class="w">Course<input id="cTitle" required placeholder="Course code or name"></label>
+    <fieldset class="w days"><legend>Days</legend>
+      <label><input type="checkbox" id="dM" value="M">Mon</label><label><input type="checkbox" id="dT" value="T">Tue</label><label><input type="checkbox" id="dW" value="W">Wed</label><label><input type="checkbox" id="dR" value="R">Thu</label><label><input type="checkbox" id="dF" value="F">Fri</label>
+    </fieldset>
+    <label>Start<input id="cStart" type="time" required></label>
+    <label>End<input id="cEnd" type="time" required></label>
+    <label>Type<select id="cType"><option>Lecture</option><option>Discussion</option><option>Lab</option><option>Other</option></select></label>
+    <label>Room<input id="cRoom" placeholder="Building and room"></label>
+    <button class="w">Add class</button>
+  </form>
+</section>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.kpi{background:var(--sur);border-radius:16px;padding:14px}
+.kpi span{font-size:13px;color:var(--mut)}
+.kpi b{display:block;font-size:clamp(20px,5vw,26px);font-weight:600;margin-top:2px}
+.kpi i{font-style:normal;font-size:13px;color:var(--mut)}
+.cb{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:8px 12px;align-items:center;background:var(--sur);border-radius:16px;padding:12px 14px}
+.cb h3{font-size:16px;font-weight:500}
+.cb .meter{grid-column:1/-1;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.cb .meter i{display:block;height:100%;background:var(--acc);border-radius:3px}
+.cb.over .meter i{background:var(--warn)}
+.cb p{grid-column:1/-1;margin:0;font-size:13px;color:var(--mut)}
+.cb.over p{color:var(--warn)}
+.cb input{min-height:40px;padding:8px 10px;text-align:right}
+.amt{font-weight:600;text-align:right}
+@media(max-width:480px){.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kpis .kpi:first-child{grid-column:1/-1}}
+</style>
+<section data-v="budget" hidden>
+  <div class="kpis" id="kpis"></div>
+  <h2>By category</h2>
+  <p class="mut" style="margin-top:-6px">What you plan to spend over the term, in US$. The bars fill as you log spending.</p>
+  <div id="catBud" class="list"></div>
+  <p class="mut" id="evBud"></p>
+  <h2>Log spending</h2>
+  <form id="fSpend" class="card form">
+    <label>Amount (USD)<input id="sAmt" type="number" step="0.01" min="0" inputmode="decimal" required></label>
+    <label>Category<select id="sCat"></select></label>
+    <label>Date<input id="sDate" type="date" required></label>
+    <label>Note<input id="sNote" placeholder="What for"></label>
+    <button class="w">Add</button>
+  </form>
+  <h2>Spending log</h2>
+  <div id="spendList" class="list"></div>
+  <h2>Exchange rate</h2>
+  <div class="card form">
+    <label>SGD per US$1<input id="rate" type="number" step="0.0001" min="0" inputmode="decimal"></label>
+    <p class="mut" style="margin:0;align-self:end">Set to S$1.28 on 17 Dec 2026. Update it when you change money. Saves automatically.</p>
+  </div>
+</section>
+
+<style>
+.win{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.win div{background:var(--sur);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--mut)}
+.win b{display:block;color:var(--ink);font-weight:500;font-size:15px}
+.trips{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.trip{background:var(--sur);border-radius:20px;padding:16px;display:grid;gap:8px;align-content:start}
+.trip .hd{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:start}
+.trip h3{font-size:19px}
+.trip .area{font-size:13px;color:var(--mut)}
+.trip p{margin:0;font-size:15px}
+.pick{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--accs);color:var(--acc);margin-left:6px;vertical-align:middle}
+.heart{background:none;padding:0;width:44px;height:44px;display:grid;place-items:center}
+.heart svg{width:22px;height:22px;stroke:var(--mut);fill:none;stroke-width:1.8}
+.heart[aria-pressed=true] svg{stroke:var(--warn);fill:var(--warn)}
+.trip details summary{cursor:pointer;color:var(--acc);font-size:14px;font-weight:500;min-height:32px;display:flex;align-items:center}
+.trip dl{display:grid;gap:8px;margin:8px 0 0;font-size:14px}
+.trip dt{color:var(--mut);font-size:12px}.trip dd{margin:0}
+.trip ul{margin:2px 0 0;padding-left:18px}
+.trip .warn{color:var(--warn)}
+.trip .act{display:flex;gap:8px;margin-top:4px}
+.trip .act button{flex:1}
+.bk{display:grid;grid-template-columns:minmax(0,1fr) 48px;align-items:center;background:var(--sur);border-radius:18px}
+.bkb{background:none;color:var(--ink);text-align:left;padding:14px 4px 14px 16px;display:grid;gap:2px;font-weight:400;min-height:64px;border-radius:18px}
+.bkb .area{font-size:13px;color:var(--mut)}.bkb b{font-weight:600;font-size:16px}
+.sh-in ul li{margin:2px 0}
+.foods{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.food{background:var(--sur);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:2px 8px;align-content:start}
+.food h3{font-size:16px}.food .area{font-size:13px;color:var(--mut)}
+.food p{grid-column:1/-1;margin:6px 0 0;font-size:14px}
+.food p b{font-weight:500}
+.near{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--accs);color:var(--acc);margin-left:6px;vertical-align:middle}
+.grp{margin-top:10px;background:var(--sur);border-radius:18px}
+.grp summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;min-height:56px;font-weight:600;font-size:17px}
+.grp summary::-webkit-details-marker{display:none}
+.grp summary em{font-style:normal;font-weight:400;font-size:13px;color:var(--mut);margin-left:auto}
+.grp summary::after{content:'';width:8px;height:8px;border-right:1.8px solid var(--mut);border-bottom:1.8px solid var(--mut);transform:rotate(45deg);margin:-4px 2px 0 4px;flex:none}
+.grp[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.grp .list{padding:0 8px 8px}
+.grp .row{background:var(--bg)}
+</style>
+<section data-v="bucket" hidden>
+  <h2 style="margin-top:18px">Your free windows</h2>
+  <div class="win">
+    <div><b>Weekends</b>Day trips and overnighters</div>
+    <div><b>16 – 18 Jan</b>MLK long weekend</div>
+    <div><b>13 – 15 Feb</b>Presidents' Day long weekend</div>
+    <div><b>20 Mar – 12 Apr</b>After finals, before you fly home</div>
+  </div>
+  <div class="chips" id="tchips">
+    <button data-t="all" class="on">All</button><button data-t="places">Places</button><button data-t="food">Food</button><button data-t="saved">Saved</button>
+  </div>
+  <div id="bucketBody"></div>
+  <p class="mut" style="margin-top:16px">Travel times are rough. Check opening hours and road conditions before you go.</p>
+</section>
+
+<style>
+.row.hunt{grid-template-columns:44px minmax(0,1fr) auto;cursor:pointer;user-select:none}
+.row.hunt.got h3{text-decoration:line-through;color:var(--mut)}
+.chk{display:grid;place-items:center;width:44px;height:44px}
+.chk input,.tick input{width:20px;height:20px;min-height:0;accent-color:var(--acc)}
+.tick{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:center;background:var(--sur);border-radius:14px;padding:10px 14px;min-height:52px;cursor:pointer}
+.tick.done span{text-decoration:line-through;color:var(--mut)}
+.trow{grid-template-columns:28px minmax(0,1fr) auto}
+</style>
+<section data-v="hunt" hidden>
+  <div id="huntList" style="margin-top:14px"></div>
+  <h2>Add to your wishlist</h2>
+  <form id="fHunt" class="card form">
+    <label class="w">Item<input id="hName" required placeholder="What you're after"></label>
+    <label>Group<select id="hGroup"><option>Pokémon</option><option>Shoes</option><option>Lego</option><option>Clothes</option><option selected>Other</option></select></label>
+    <label>Size or spec<input id="hSpec" placeholder="Size, colour, set"></label>
+    <label>Max price (USD)<input id="hMax" type="number" step="0.01" min="0" inputmode="decimal"></label>
+    <label>Where to look<input id="hWhere" placeholder="Store, site or mall"></label>
+    <button class="w">Add</button>
+  </form>
+</section>
+
+<section data-v="todo" hidden>
+  <div id="chk"></div>
+  <h2>Your own to-dos</h2>
+  <div id="myTodos" class="list"></div>
+  <form id="fTodo" class="card form" style="margin-top:10px">
+    <label class="w">To-do<input id="tText" required placeholder="Something to remember"></label>
+    <button class="w">Add</button>
+  </form>
+</section>
+
+<style>
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.tips h3{font-size:16px;margin-bottom:6px}.tips p{margin:0;font-size:15px;color:var(--ink)}
+</style>
+<section data-v="around" hidden>
+  <div id="aroundHome"></div>
+  <h2>Getting around Davis</h2>
+  <div class="tips">
+    <div class="card"><h3>Unitrans buses</h3><p>Cover campus and town. Use the UC Davis Mobile App for live arrivals. Over the break they run weekends only (19 Dec – 3 Jan), with no buses on 24, 25, 31 Dec and 1 Jan. Normal weekday service from 4 Jan.</p></div>
+    <div class="card"><h3>Trains</h3><p>Davis station is on the Capitol Corridor line: Sacramento one way, Oakland and San Jose the other.</p></div>
+    <div class="card"><h3>Bikes</h3><p>Davis is built around cycling. Most students get a bike and a solid lock in week one.</p></div>
+  </div>
+</section>
+
+<p class="mut" id="saveState" style="margin-top:32px;font-size:13px">Loading your saved data…</p>
+</main>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(20,20,18,.4);display:flex;align-items:flex-end;justify-content:center}
+.sh-in{background:var(--sur);color:var(--ink);width:100%;max-width:540px;max-height:88vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 20px 26px}
+@media(min-width:640px){.sheet{align-items:center}.sh-in{border-radius:24px}}
+.sh-top{display:flex;justify-content:space-between;align-items:center}
+.x{background:var(--soft);color:var(--mut);font-size:22px;font-weight:400;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%}
+.sh-in h2{margin:10px 0 2px;font-size:24px}
+.when{margin:0;color:var(--mut)}
+.sh-in dl{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;margin:18px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sh-in dt{font-size:13px;color:var(--mut);padding-top:1px}.sh-in dd{margin:0;overflow-wrap:anywhere}
+.sh-act{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.sh-act button:only-child{grid-column:1/-1}
+</style>
+<style>
+.gate{position:fixed;inset:0;z-index:40;background:var(--bg);display:grid;place-items:center;padding:24px}
+.g-in{max-width:340px;width:100%;text-align:center;display:grid;gap:12px;justify-items:center}
+.g-ic{width:64px;height:64px;border-radius:18px;background:#f08a3c;display:grid;place-items:center;box-shadow:0 4px 14px rgba(240,138,60,.35)}
+.g-ic svg{width:32px;height:32px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.g-in h1{font-size:26px}
+.g-in button{width:100%}
+</style>
+<div class="gate" id="gate" hidden><div class="g-in">
+  <div class="g-ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div>
+  <h1>USA term</h1>
+  <p class="mut" id="gMsg" style="margin:0">Sign in to load your schedule, budget and lists.</p>
+  <button id="gIn" type="button">Sign in with Google</button>
+</div></div>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shTitle">
+  <div class="sh-in">
+    <div id="shView"></div>
+    <form id="fEv" class="form" hidden>
+      <h2 class="w" style="font-size:20px">Edit details</h2>
+      <label class="w own">What<input id="eTitle"></label>
+      <label class="own">Date<input id="eDate" type="date"></label>
+      <label>Time<input id="eTime" type="time"></label>
+      <label class="w">Address<input id="eAddr"></label>
+      <label>Budget (USD)<input id="eBud" type="number" step="0.01" min="0" inputmode="decimal"></label>
+      <label>Notes<input id="eNote"></label>
+      <button class="w">Save</button>
+      <button type="button" class="w ghost" id="eCancel">Cancel</button>
+    </form>
+  </div>
+</div>
+
+<script type="module">
+import * as FB from './vendor/firebase.js';
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const isoOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const p=String(s).split('-').map(Number);return new Date(p[0],p[1]-1,p[2])};
+const today=()=>isoOf(new Date());
+const daysTo=s=>Math.round((parse(s)-parse(today()))/864e5);
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const DOWL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const t12=t=>{if(!t)return '';const p=t.split(':').map(Number);return ((p[0]%12)||12)+':'+pad(p[1])+(p[0]<12?' am':' pm')};
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const mapUrl=a=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a);
+
+const CLASS='2027-01-04';let FLY='2027-01-03',LEAVE='2027-03-19';
+const FIX=[
+{id:'f1',date:'2026-12-18',time:'06:00',title:'Schedule adjustment opens',place:'Runs to 8 Feb',k:'school'},
+{id:'f5',date:'2027-01-04',title:'Classes start',place:'Winter quarter begins',k:'school'},
+{id:'f6',date:'2027-01-15',time:'23:59',title:'Add classes, pay fees, 10-day drops, waitlists',place:'Hard deadline',k:'school'},
+{id:'f7',date:'2027-01-18',title:'MLK Day, no classes',k:'school'},
+{id:'f8',date:'2027-02-01',time:'23:59',title:'Last day to drop 20-day-drop courses',k:'school'},
+{id:'f9',date:'2027-02-08',time:'23:59',title:'Last day for S/U grading and unit changes',k:'school'},
+{id:'f10',date:'2027-02-15',title:"Presidents' Day, no classes",k:'school'},
+{id:'f11',date:'2027-03-02',time:'23:59',title:'Last day to opt for P/NP',k:'school'},
+{id:'f12',date:'2027-03-12',title:'Last day of instruction',k:'school'},
+{id:'f13',date:'2027-03-15',title:'Finals week begins',place:'Runs to 19 Mar, check your exam dates',k:'school'},
+{id:'f14',date:'2027-03-19',title:'Quarter ends',k:'school'}
+];
+const CHK=[
+['Before you fly · by 25 Dec',[
+['c1','Passport, US visa and exchange documents in your carry-on'],
+['c2','Travel insurance confirmed'],
+['c3','US eSIM or roaming plan sorted'],
+['c4','Card enabled for overseas use, plus some USD cash'],
+['c5','US plug adapter (Type A/B, Singapore is Type G)'],
+['c6','Game and event tickets saved on your phone'],
+['c7','Check your classes in Schedule Builder (adjustment opens 18 Dec)']]],
+['First week in Davis',[
+['c8','Install the UC Davis Mobile App for live bus times'],
+['c9','Collect your student ID card'],
+['c10','Get a bike and a solid lock'],
+['c11','Add your classes to the Timetable']]],
+['By 15 Jan, 11:59 pm PT',[
+['c12','Fees paid, classes added, 10-day drops done']]],
+['Before you leave · by 12 Apr',[
+['c13','Book your flight home'],
+['c14','Confirm your final exam dates (finals 15 to 19 Mar)'],
+['c15','Pack your wishlist buys and check luggage weight']]]
+];
+const TRIPS=[
+{id:'yos',mine:1,name:'Yosemite',area:'Sierra Nevada, California',hook:'Granite cliffs, waterfalls and a snowy valley that\u2019s quiet in winter.',from:'About 3.5 hours by car. Rent one or join a tour.',when:'Any weekend, or Presidents\u2019 Day weekend (13 \u2013 15 Feb).',see:['Tunnel View at sunrise','Yosemite Falls and Bridalveil Fall','Snowshoeing or skiing at Badger Pass'],note:'Tioga Road is closed in winter. The valley stays open, but chains can be required on any park road, so carry them.'},
+{id:'nyc',mine:1,name:'New York City',area:'New York',hook:'The big one. Give it a full week.',from:'About 5 to 6 hours nonstop from SFO.',when:'After finals (20 Mar \u2013 12 Apr).',see:['Central Park and Times Square','A Knicks game at Madison Square Garden','Nintendo New York and the LEGO store on Fifth Avenue','Sneaker shops in SoHo'],note:'Late March can still be cold. Book spring-break flights early.'},
+{id:'can',mine:1,name:'Vancouver and Whistler',area:'British Columbia, Canada',hook:'Mountains right next to the city, with Whistler\u2019s snow a couple of hours up the road.',from:'About 2 hours by air from SFO.',when:'After finals, or a long weekend.',see:['Stanley Park seawall by bike','Granville Island market','Peak 2 Peak gondola or a ski day at Whistler','A Canucks game'],note:'Singapore passports need an eTA to fly into Canada (apply on canada.ca). Before you leave the US, get a travel signature on your exchange document from UC Davis international student services so you can get back in.'},
+{id:'sd',mine:1,name:'San Diego',area:'Southern California',hook:'Beaches, tacos and the best weather in the state.',from:'About 1.5 hours by air from Sacramento.',when:'A long weekend, or pair with LA after finals.',see:['Seals and sea lions at La Jolla Cove','Balboa Park and the San Diego Zoo','Sunset Cliffs at golden hour','Fish tacos in Pacific Beach'],note:''},
+{id:'la',mine:1,name:'Los Angeles',area:'Southern California',hook:'Theme parks, beaches and a Lakers game.',from:'About 1.5 hours by air from Sacramento, or 6 hours by car.',when:'After finals, combined with San Diego.',see:['Super Nintendo World at Universal Studios Hollywood','Griffith Observatory at sunset','Santa Monica Pier and Venice Beach','A Lakers or Clippers game'],note:'LA is spread out. Plan each day around one area and expect traffic.'},
+{id:'utah',mine:1,name:'Utah national parks',area:'Zion, Bryce Canyon, Arches',hook:'Red-rock canyons that barely look real.',from:'Fly to Las Vegas, then about 2.5 hours by car to Zion.',when:'After finals, late March or early April.',see:['The Narrows and Riverside Walk in Zion','Bryce Canyon\u2019s hoodoos, likely with snow','Delicate Arch if you add Arches'],note:'Angels Landing in Zion needs a permit from a lottery. Higher trails can be icy early in spring.'},
+{id:'six',mine:1,name:'Six Flags',area:'Vallejo and Los Angeles',hook:'Coasters. The closest park is about an hour away.',from:'Discovery Kingdom (Vallejo) is about 1 hour by car. Magic Mountain is near LA.',when:'Discovery Kingdom on a weekend. Magic Mountain with your LA trip.',see:['Discovery Kingdom for an easy day out','Magic Mountain for the biggest coasters','California\u2019s Great America (Santa Clara) in its farewell season'],note:'In 2026 Discovery Kingdom was open weekends year-round and Magic Mountain Friday to Monday, so check the 2027 calendar. Great America reopens in March 2027 for its last season and closes for good on 6 Sep 2027.'},
+{id:'sf',mine:0,name:'San Francisco',area:'Bay Area',hook:'Your easiest big-city day trip.',from:'About 1.5 hours by car, or Capitol Corridor plus BART.',when:'Any weekend.',see:['Walk or bike the Golden Gate Bridge','Chinatown and North Beach','A Warriors game at Chase Center','Japantown for cards and anime shops'],note:''},
+{id:'tahoe',mine:0,name:'Lake Tahoe',area:'Sierra Nevada',hook:'Ski or snowboard without getting on a plane.',from:'About 2 hours by car.',when:'Weekends, January to March.',see:['A day at Palisades Tahoe, Heavenly or Northstar','Emerald Bay viewpoint','Sledding and snowshoeing'],note:'Chain controls are common on I-80 and US-50 during storms. Check road conditions first.'},
+{id:'bigsur',mine:0,name:'Big Sur and Monterey',area:'Central Coast',hook:'The famous Highway 1 coast drive.',from:'About 3 hours by car to Monterey.',when:'MLK long weekend (16 \u2013 18 Jan) or any long weekend.',see:['Bixby Creek Bridge','McWay Falls','Monterey Bay Aquarium','Carmel-by-the-Sea'],note:'Highway 1 through Big Sur reopened on 20 Nov 2026 with one-way traffic control at Fernwood. Check Caltrans for closures before you go.'},
+{id:'gc',mine:0,name:'Grand Canyon and Las Vegas',area:'Arizona and Nevada',hook:'Bolt it onto your Utah trip for one big loop.',from:'Fly to Las Vegas. The South Rim is about 4.5 hours by car.',when:'After finals.',see:['Sunrise at Mather Point','The Strip at night','Hoover Dam on the way'],note:'The South Rim is open all year.'}
+];
+const FOOD=[
+{id:'guads',name:'Guads Tacos & Beer',city:'Davis',near:1,get:'Tacos and a burrito',note:'Voted best restaurant in Davis by UC Davis students. 231 3rd St.'},
+{id:'burgersbrew',name:'Burgers and Brew',city:'Davis',near:1,get:'A burger and fries',note:'A long-time student favourite for burgers downtown.'},
+{id:'crepeville',name:'Crepeville',city:'Davis',near:1,get:'A savoury crepe or the breakfast plate',note:'Busy at weekends, so go early.'},
+{id:'market',name:'Davis Farmers Market',city:'Davis',near:1,get:'Whatever looks good, plus fresh fruit',note:'Saturday mornings in Central Park.'},
+{id:'innout',name:'In-N-Out Burger',city:'All over California',near:1,get:'Double-Double, Animal Style, with Animal Style fries',note:'There\u2019s also a secret menu. Ask for a grilled cheese or a \u201cprotein style\u201d burger.'},
+{id:'fats',name:'Frank Fat\u2019s',city:'Sacramento',near:1,get:'Honey walnut prawns, then the banana cream pie',note:'A Sacramento classic since the 1930s, a few blocks from Golden 1 Center.'},
+{id:'tower',name:'Tower Cafe',city:'Sacramento',near:1,get:'The French toast',note:'Big patio, eclectic menu. Brunch spot.'},
+{id:'gunthers',name:'Gunther\u2019s Ice Cream',city:'Sacramento',near:1,get:'Any scoop, or a milkshake',note:'An old-school ice cream parlour.'},
+{id:'lataq',name:'La Taqueria',city:'San Francisco',get:'Carne asada burrito, \u201cdorado\u201d style',note:'The Mission burrito everyone argues about.'},
+{id:'tartine',name:'Tartine Bakery',city:'San Francisco',get:'Morning bun and a croissant',note:'Expect a queue in the morning.'},
+{id:'langers',name:'Langer\u2019s Deli',city:'Los Angeles',get:'The #19: pastrami, coleslaw and Swiss on rye',note:'A lunch place that closes early, so go before mid-afternoon.'},
+{id:'gcm',name:'Grand Central Market',city:'Los Angeles',get:'Graze: eggs, tacos, noodles',note:'A food hall downtown. Good with friends.'},
+{id:'calburrito',name:'A California burrito',city:'San Diego',get:'Carne asada, fries and cheese in one burrito',note:'San Diego\u2019s own invention. Any local taco shop does it.'},
+{id:'katz',name:'Katz\u2019s Delicatessen',city:'New York City',get:'Pastrami on rye',note:'Keep your ticket. You pay on the way out.'},
+{id:'joes',name:'Joe\u2019s Pizza',city:'New York City',get:'A plain cheese slice, folded',note:'The classic New York slice.'},
+{id:'halal',name:'The Halal Guys',city:'New York City',get:'Chicken over rice with white sauce',note:'Started as a street cart. Easy on the red sauce, it\u2019s hot.'},
+{id:'japadog',name:'Japadog',city:'Vancouver',get:'Terimayo hot dog',note:'Japanese-style hot dogs, a Vancouver favourite.'}
+];
+const HG=['Pok\u00e9mon','Shoes','Lego','Clothes','Other'];const ALWAYS=['Pok\u00e9mon','Shoes','Lego','Clothes'];const openG=new Set();
+const CATS=['Housing','Food','Transport','Shopping','Fun','Other'];
+const TITLES={info:'Information',schedule:'Schedule',timetable:'Timetable',budget:'Budget',bucket:'Bucket list',hunt:'Wishlist',todo:'To-do',around:'Getting around'};
+
+const S={items:{},ticks:{},ev:{},set:{rate:1.28,cats:{}}};
+let fs=null,auth=null,uid=null,unsubs=[],got=false,filt='all',tfilt='all',cur=null,info=null,editing=false,pending=false,denied=false;
+const LOCAL=/[?&]local\b/.test(location.search);
+const LSK='usa-term-local';
+const status=t=>{$('saveState').textContent=t;const e=$('syncState');if(e)e.textContent=t};
+function lsLoad(){try{const v=JSON.parse(localStorage.getItem(LSK)||'null');if(v){S.items=v.items||{};S.ticks=v.ticks||{};S.ev=v.ev||{};Object.assign(S.set,v.set||{})}}catch(e){}}
+function lsSave(){try{localStorage.setItem(LSK,JSON.stringify(S))}catch(e){}}
+const dref=path=>FB.doc(fs,'users',uid,...path.split('/'));
+function sync(path,obj){
+  if(LOCAL||!fs||!uid){lsSave();return}
+  const p=obj?FB.setDoc(dref(path),obj):FB.deleteDoc(dref(path));
+  p.catch(e=>{if(e&&e.code==='permission-denied'){denied=true;status('This Google account isn\u2019t allowed to use this app.')}else status('Couldn\u2019t save that change: '+(e&&e.code||'error'))});
+  showSync();
+}
+function showSync(){
+  if(LOCAL){status('Test mode: saved on this device only.');return}
+  if(denied)return;
+  status(!navigator.onLine?'Offline. Changes are saved on this phone and will sync when you\u2019re back online.':pending?'Syncing\u2026':'Synced across your devices.');
+}
+addEventListener('online',showSync);addEventListener('offline',showSync);
+function put(col,id,obj){const m=S[col];if(obj)m[id]=obj;else delete m[id];render();sync(col+'/'+id,obj)}
+function putSet(){render();sync('settings/main',Object.assign({},S.set,{rate:+S.set.rate||0,cats:Object.assign({},S.set.cats||{})}))}
+const items=k=>Object.values(S.items).filter(i=>i&&i.kind===k);
+const usd=n=>'US$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const sgd=n=>'S$'+(n*(+S.set.rate||0)).toLocaleString('en-SG',{minimumFractionDigits:2,maximumFractionDigits:2});
+const usd0=n=>'US$'+Math.round(n).toLocaleString('en-US');
+
+function evs(){
+  const fx=FIX.map(f=>Object.assign({},f,S.ev[f.id]||{},{id:f.id,k:f.k,date:f.date,title:f.title}));
+  const pl=items('plan').map(i=>({id:i.id,date:i.date,time:i.time,tz:i.tz||'',title:i.title,place:i.place||'',address:i.address||'',budget:+i.budget||0,note:i.note||'',food:i.food||'',k:'plan',tag:i.tag||''}));
+  const key=e=>e.date+(e.tz==='SGT'?'00:00':(e.time||''));
+  return fx.concat(pl).filter(e=>e.date).sort((a,b)=>key(a).localeCompare(key(b)));
+}
+const tagOf=e=>e.k==='school'?'School':(e.k==='trip'||e.tag==='trip')?'Trip':'My plan';
+const timeTxt=e=>e.time?t12(e.time)+(e.tz?' '+e.tz:e.k==='plan'?'':' PT'):'';
+function evRow(e){
+  const d=parse(e.date),past=e.date<today(),tt=timeTxt(e);
+  return '<button class="row'+(past?' past':'')+'" data-ev="'+esc(e.id)+'"><div class="dt">'+MON[d.getMonth()]+'<b>'+d.getDate()+'</b>'+DOW[d.getDay()]+'</div><div><h3>'+esc(e.title)+'</h3>'+(tt?'<div class="mut">'+esc(tt)+'</div>':'')+'</div><span class="chev" aria-hidden="true">\u203a</span></button>';
+}
+function qRow(e){
+  const d=parse(e.date);
+  const tt=timeTxt(e);return '<button class="qrow" data-ev="'+esc(e.id)+'"><span>'+esc(e.title)+'</span><small>'+DOW[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]+(tt?' \u00b7 '+esc(tt):'')+'</small></button>';
+}
+
+const LET=['','M','T','W','R','F',''];
+function classesOn(letter){return items('class').filter(i=>String(i.days||'').includes(letter)).sort((a,b)=>String(a.start).localeCompare(String(b.start)))}
+function homeInfo(){
+  const h=(S.set.home||'').trim();
+  $('infoHome').textContent=h||'Not set';
+  $('aroundHome').innerHTML=h?'<h2 style="margin-top:18px">Home</h2><div class="card"><h3 style="font-size:16px">'+esc(h)+'</h3><a href="'+esc(mapUrl(h))+'" target="_blank" rel="noopener">Open in Maps</a></div>':'';
+  for(const [id,k] of [['homeAddr','home'],['flyDate','fly'],['leaveDate','leave']]){const e=$(id);if(document.activeElement!==e)e.value=S.set[k]||''}
+}
+function homeView(){
+  const t=today(),now=new Date(),up=evs().filter(e=>e.date>=t);
+  $('cdDate').textContent=DOWL[now.getDay()]+', '+now.getDate()+' '+MONL[now.getMonth()];
+  let big;
+  if(t<FLY){const n=daysTo(FLY);big=n===1?'1 day until you fly':n+' days until you fly'}
+  else if(t===FLY)big='Flying out today';
+  else if(t<CLASS){const n=daysTo(CLASS);big=n===1?'Classes start tomorrow':n+' days until classes'}
+  else if(t<=LEAVE){const n=daysTo(LEAVE);big=n+' days left in the US'}
+  else big='Welcome home';
+  $('cdBig').textContent=big;$('tInfo').textContent=big.replace(' until you fly',' to take-off').replace(' until classes',' to classes');
+  const KD=[['Fly out',FLY],['Classes start',CLASS],['Add / drop deadline','2027-01-15'],['Last day of classes','2027-03-12'],['Finals','2027-03-15','15 \u2013 19 Mar'],['Leave the US by',LEAVE]];
+  $('keyDates').innerHTML=KD.map(k=>{const p=parse(k[1]),x=daysTo(k[1]);return '<div><b>'+k[0]+'</b><span>'+(k[2]||p.getDate()+' '+MON[p.getMonth()])+' \u00b7 '+(x>0?'in '+x+'d':x===0?'today':'done')+'</span></div>'}).join('');
+  $('alert').innerHTML=t<='2027-01-03'?'<p class="note">Unitrans buses run weekends only until 3 Jan, with none on 24, 25, 31 Dec or 1 Jan.</p>':'';
+  $('tSched').textContent=up.length?up[0].title:'Nothing coming up';
+  const nc=items('class').length;
+  $('tTT').textContent=nc?nc+(nc===1?' class':' classes')+' a week':'Add your classes';
+  const plan=CATS.reduce((s,c)=>s+(+(S.set.cats||{})[c]||0),0),spent=items('spend').reduce((s,i)=>s+(+i.amt||0),0);
+  $('tBud').textContent=plan?usd0(spent)+' of '+usd0(plan):usd0(spent)+' spent';
+  const sv=TRIPS.filter(x=>S.ticks['tr-'+x.id]).length+FOOD.filter(x=>S.ticks['fd-'+x.id]).length;
+  $('tTravel').textContent=sv?sv+' saved':'Places and food';
+  const left=items('shop').filter(i=>!i.got).length;
+  $('tHunt').textContent=left?left+' to find':'All found';
+  const all=CHK.reduce((s,g)=>s+g[1].length,0)+items('todo').length,dn=CHK.reduce((s,g)=>s+g[1].filter(x=>S.ticks[x[0]]).length,0)+items('todo').filter(i=>i.done).length;
+  $('tTodo').textContent=dn+' of '+all+' done';
+  const L=LET[now.getDay()],tc=L&&t>=CLASS&&t<='2027-03-12'?classesOn(L):[];
+  $('todayCls').innerHTML=tc.length?'<h2>Today\u2019s classes</h2><div class="list">'+tc.map(i=>'<div class="row" style="grid-template-columns:84px minmax(0,1fr)"><div class="dt" style="text-align:left"><b style="font-size:16px">'+t12(i.start)+'</b>to '+t12(i.end)+'</div><div><h3>'+esc(i.title)+'</h3><div class="mut">'+[i.type,i.room].filter(Boolean).map(esc).join(' · ')+'</div></div></div>').join('')+'</div>':'';
+  $('nextList').innerHTML=up.slice(0,4).map(qRow).join('')||'<p class="mut">Nothing coming up.</p>';
+}
+function schedView(){
+  const t=today();
+  let ev=evs();
+  ev=filt==='past'?ev.filter(e=>e.date<t).reverse():ev.filter(e=>e.date>=t&&(filt==='all'||(filt==='trip'?e.tag==='trip':filt==='plan'?(e.k==='plan'&&e.tag!=='trip'):e.k===filt)));
+  const groups=[];
+  ev.forEach(e=>{const d=parse(e.date),k=d.getFullYear()+'-'+d.getMonth();let g=groups[groups.length-1];if(!g||g.k!==k){g={k,label:MONL[d.getMonth()]+' '+d.getFullYear(),rows:[]};groups.push(g)}g.rows.push(evRow(e))});
+  $('schedList').innerHTML=groups.length?groups.map(g=>'<div class="month">'+g.label+'</div><div class="list">'+g.rows.join('')+'</div>').join(''):'<p class="mut" style="margin-top:18px">Nothing here.</p>';
+  document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',b.dataset.f===filt));
+}
+const DAYS=[['M','Mon'],['T','Tue'],['W','Wed'],['R','Thu'],['F','Fri']];
+function ttView(){
+  const td=new Date().getDay(),n=items('class').length;
+  $('ttEmpty').innerHTML=n?'':'<div class="soft">No classes yet. Add them below, or send Claude your Schedule Builder list and it\u2019ll fill this in.</div>';
+  $('tt').innerHTML=DAYS.map((d,ix)=>{
+    const xs=classesOn(d[0]);
+    return '<div class="day'+(td===ix+1?' now':'')+'"><h3>'+d[1]+'</h3>'+(xs.length?xs.map(i=>'<div class="cls"><div><b>'+esc(i.title)+'</b><span>'+t12(i.start)+' \u2013 '+t12(i.end)+[i.type,i.room].filter(Boolean).map(x=>' · '+esc(x)).join('')+'</span></div><button class="del" data-del="'+esc(i.id)+'" aria-label="Delete '+esc(i.title)+'">\u00d7</button></div>').join(''):'<p class="mut" style="margin:0">Free</p>')+'</div>';
+  }).join('');
+}
+function buildCats(){
+  $('catBud').innerHTML=CATS.map(c=>'<div class="cb" id="cb-'+c+'"><h3>'+c+'</h3><input type="number" min="0" step="1" inputmode="numeric" placeholder="US$ planned" aria-label="'+c+' planned, US dollars" data-cat="'+c+'" id="cat-'+c+'"><div class="meter"><i></i></div><p></p></div>').join('');
+  $('sCat').innerHTML=CATS.map(c=>'<option>'+c+'</option>').join('');
+  $('sCat').value='Food';
+}
+function budgetView(){
+  const sp=items('spend').sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.created||0)-(a.created||0));
+  const cats=S.set.cats||{};
+  const spentBy=c=>sp.filter(i=>i.cat===c).reduce((s,i)=>s+(+i.amt||0),0);
+  const plan=CATS.reduce((s,c)=>s+(+cats[c]||0),0),tot=sp.reduce((s,i)=>s+(+i.amt||0),0);
+  $('kpis').innerHTML='<div class="kpi"><span>Planned</span><b>'+(plan?usd0(plan):'\u2014')+'</b><i>'+(plan?sgd(plan):'Set amounts below')+'</i></div>'
+    +'<div class="kpi"><span>Spent</span><b>'+usd(tot)+'</b><i>'+sgd(tot)+'</i></div>'
+    +'<div class="kpi"><span>Left</span><b style="'+(plan&&tot>plan?'color:var(--warn)':'')+'">'+(plan?usd(plan-tot):'\u2014')+'</b><i>'+(plan?sgd(plan-tot):'')+'</i></div>';
+  CATS.forEach(c=>{
+    const p=+cats[c]||0,s=spentBy(c),box=$('cb-'+c),inp=$('cat-'+c);
+    if(document.activeElement!==inp)inp.value=p||'';
+    box.classList.toggle('over',p>0&&s>p);
+    box.querySelector('.meter i').style.width=(p?Math.min(100,s/p*100):0).toFixed(1)+'%';
+    box.querySelector('p').textContent=p?(s>p?usd(s-p)+' over · ':'')+usd(s)+' of '+usd0(p):usd(s)+' spent';
+  });
+  const eb=evs().filter(e=>e.date>=today()&&+e.budget).reduce((s,e)=>s+(+e.budget),0);
+  $('evBud').textContent=eb?'Upcoming events in your Schedule have '+usd(eb)+' ('+sgd(eb)+') set aside.':'';
+  $('spendList').innerHTML=sp.length?sp.map(i=>{const d=parse(i.date);return '<div class="row"><div class="dt">'+MON[d.getMonth()]+'<b>'+d.getDate()+'</b>'+DOW[d.getDay()]+'</div><div><h3>'+esc(i.note||i.cat)+'</h3><span class="tag">'+esc(i.cat)+'</span></div><div style="display:flex;align-items:center"><div class="amt">'+usd(+i.amt||0)+'<div class="mut">'+sgd(+i.amt||0)+'</div></div><button class="del" data-del="'+esc(i.id)+'" aria-label="Delete">\u00d7</button></div></div>'}).join(''):'<p class="mut">Nothing logged yet.</p>';
+  if(document.activeElement!==$('rate'))$('rate').value=S.set.rate||'';
+}
+const HEART='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+function bkCard(key,area,name,pick){const sv=!!S.ticks[key];return '<div class="bk"><button class="bkb" data-info="'+key+'"><span class="area">'+area+'</span><b>'+name+(pick?'<span class="pick">Don\u2019t miss</span>':'')+'</b></button><button class="heart" data-save="'+key+'" aria-pressed="'+sv+'" aria-label="Save '+name+'">'+HEART+'</button></div>'}
+const tripCard=x=>bkCard('tr-'+x.id,x.area,x.name,!x.mine);
+const foodCard=x=>bkCard('fd-'+x.id,x.city+(x.near?' \u00b7 near you':''),x.name,false);
+function infoHtml(){
+  const key=info,isT=key.startsWith('tr-'),id=key.slice(3),x=(isT?TRIPS:FOOD).find(y=>y.id===id);
+  if(!x)return '';
+  const sv=!!S.ticks[key];
+  const top='<div class="sh-top"><span class="tag" style="margin:0">'+(isT?'Place':'Food')+'</span><button class="x" id="shClose" aria-label="Close">\u00d7</button></div><h2 id="shTitle">'+x.name+'</h2><p class="when">'+(isT?x.area:x.city)+'</p>';
+  let dl;
+  if(isT)dl='<dt>Why go</dt><dd>'+x.hook+'</dd><dt>From Davis</dt><dd>'+x.from+'</dd><dt>Best time</dt><dd>'+x.when+'</dd><dt>Don\u2019t miss</dt><dd><ul style="margin:0;padding-left:18px">'+x.see.map(s=>'<li>'+s+'</li>').join('')+'</ul></dd>'+(x.note?'<dt>Heads-up</dt><dd>'+x.note+'</dd>':'');
+  else dl='<dt>Get</dt><dd>'+x.get+'</dd><dt>Good to know</dt><dd>'+x.note+'</dd><dt>Map</dt><dd><a href="'+esc(mapUrl(x.name.replace(/^A /,'')+', '+x.city))+'" target="_blank" rel="noopener">Open in Maps</a></dd>';
+  return top+'<dl>'+dl+'</dl><div class="sh-act"><button class="ghost" data-save="'+key+'">'+(sv?'Saved':'Save')+'</button>'+(isT?'<button data-plan="'+id+'">Add to schedule</button>':'')+'</div>';
+}
+function bucketView(){
+  const f=tfilt,saved=f==='saved';
+  const tr=TRIPS.filter(x=>!saved||S.ticks['tr-'+x.id]),fd=FOOD.filter(x=>!saved||S.ticks['fd-'+x.id]);
+  let h='';
+  if(f!=='food'&&tr.length)h+='<h2>Places</h2><div class="trips">'+tr.map(tripCard).join('')+'</div>';
+  if(f!=='places'&&fd.length)h+='<h2>Food you have to try</h2><div class="foods">'+fd.map(foodCard).join('')+'</div>';
+  $('bucketBody').innerHTML=h||'<p class="mut" style="margin-top:18px">Nothing saved yet. Tap the heart on anything to save it.</p>';
+  document.querySelectorAll('#tchips button').forEach(b=>b.classList.toggle('on',b.dataset.t===tfilt));
+}
+function huntView(){
+  const r=+S.set.rate||0,all=items('shop');
+  const gOf=i=>i.group||'Other';
+  const groups=HG.concat([...new Set(all.map(gOf))].filter(g=>!HG.includes(g)));
+  $('huntList').innerHTML=groups.map(g=>{
+    const hs=all.filter(i=>gOf(i)===g).sort((a,b)=>(a.got?1:0)-(b.got?1:0)||(a.created||0)-(b.created||0));
+    if(!hs.length&&!ALWAYS.includes(g))return '';
+    const left=hs.filter(i=>!i.got).length;
+    return '<details class="grp" data-g="'+esc(g)+'"'+(openG.has(g)?' open':'')+'><summary><span>'+esc(g)+'</span><em>'+(hs.length?(left?left+' to find':'All found'):'')+'</em></summary>'+(hs.length?'<div class="list">'+hs.map(i=>'<div class="row hunt'+(i.got?' got':'')+'"><label class="chk"><input type="checkbox" data-got="'+esc(i.id)+'"'+(i.got?' checked':'')+' aria-label="Got '+esc(i.name)+'"></label><div><h3>'+esc(i.name)+'</h3>'+([i.spec,i.where].filter(Boolean).length?'<div class="mut">'+[i.spec,i.where].filter(Boolean).map(esc).join(' · ')+'</div>':'')+(+i.max?'<span class="tag">Max US$'+esc(i.max)+' \u2248 S$'+Math.round(i.max*r)+'</span>':'')+'</div><button class="del" data-del="'+esc(i.id)+'" aria-label="Delete '+esc(i.name)+'">\u00d7</button></div>').join('')+'</div>':'')+'</details>';
+  }).join('');
+}
+document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('grp')){d.open?openG.add(d.dataset.g):openG.delete(d.dataset.g)}},true);
+function todoView(){
+  $('chk').innerHTML=CHK.map(g=>{const n=g[1].filter(x=>S.ticks[x[0]]).length;return '<h2>'+g[0]+' <span class="mut">'+n+'/'+g[1].length+'</span></h2><div class="list">'+g[1].map(x=>'<label class="tick'+(S.ticks[x[0]]?' done':'')+'"><input type="checkbox" data-tick="'+x[0]+'"'+(S.ticks[x[0]]?' checked':'')+'><span>'+x[1]+'</span></label>').join('')+'</div>'}).join('');
+  const ts=items('todo').sort((a,b)=>(a.done?1:0)-(b.done?1:0)||(a.created||0)-(b.created||0));
+  $('myTodos').innerHTML=ts.length?ts.map(i=>'<div class="tick trow'+(i.done?' done':'')+'"><input type="checkbox" data-tdone="'+esc(i.id)+'"'+(i.done?' checked':'')+' aria-label="Done"><span>'+esc(i.text)+'</span><button class="del" data-del="'+esc(i.id)+'" aria-label="Delete">\u00d7</button></div>').join(''):'<p class="mut">None yet.</p>';
+}
+
+function sheetView(){
+  if(info){$('shView').innerHTML=infoHtml();$('shView').hidden=false;$('fEv').hidden=true;return}
+  if(!cur)return;
+  const e=evs().find(x=>x.id===cur);
+  if(!e){closeSheet();return}
+  const d=parse(e.date),own=e.k==='plan';
+  const na='<span class="mut">Not set</span>';
+  const dl=daysTo(e.date);
+  $('shView').innerHTML='<div class="sh-top"><span class="tag" style="margin:0">'+tagOf(e)+'</span><button class="x" id="shClose" aria-label="Close">\u00d7</button></div>'
+   +'<h2 id="shTitle">'+esc(e.title)+'</h2>'
+   +'<p class="when">'+DOWL[d.getDay()]+', '+d.getDate()+' '+MONL[d.getMonth()]+' '+d.getFullYear()+' · '+(dl>0?'in '+dl+(dl===1?' day':' days'):dl===0?'today':'done')+'</p>'
+   +'<dl>'+(e.place?'<dt>Where</dt><dd>'+esc(e.place)+'</dd>':'')
+   +'<dt>Time</dt><dd>'+(e.time?esc(timeTxt(e)):na)+'</dd>'
+   +'<dt>Address</dt><dd>'+(e.address?esc(e.address)+'<br><a href="'+esc(mapUrl(e.address))+'" target="_blank" rel="noopener">Open in Maps</a>':na)+'</dd>'
+   +'<dt>Budget</dt><dd>'+(+e.budget?usd(+e.budget)+' <span class="mut">\u2248 '+sgd(+e.budget)+'</span>':na)+'</dd>'
+   +'<dt>Notes</dt><dd>'+(e.note?esc(e.note):na)+'</dd>'+(e.food?'<dt>Food nearby</dt><dd>'+esc(e.food)+'</dd>':'')+'</dl>'
+   +'<div class="sh-act"><button id="shEdit">Edit details</button>'+(own?'<button class="ghost" id="shDel">Delete</button>':'')+'</div>';
+  $('shView').hidden=editing;$('fEv').hidden=!editing;
+}
+function openInfo(k){info=k;cur=null;editing=false;sheetView();$('sheet').hidden=false;document.body.style.overflow='hidden';const c=$('shClose');if(c)c.focus()}
+function openSheet(id){cur=id;info=null;editing=false;sheetView();$('sheet').hidden=false;document.body.style.overflow='hidden';const c=$('shClose');if(c)c.focus()}
+function closeSheet(){cur=null;info=null;editing=false;$('sheet').hidden=true;document.body.style.overflow=''}
+function startEdit(){
+  const e=evs().find(x=>x.id===cur);if(!e)return;
+  const own=e.k==='plan';
+  document.querySelectorAll('#fEv .own').forEach(l=>{l.hidden=!own});
+  $('eTitle').value=e.title||'';$('eDate').value=e.date||'';$('eTime').value=e.time||'';$('eAddr').value=e.address||'';$('eBud').value=+e.budget||'';$('eNote').value=e.note||'';
+  editing=true;sheetView();$('eTime').focus();
+}
+
+function render(){FLY=S.set.fly||'2027-01-03';LEAVE=S.set.leave||'2027-03-19';homeInfo();homeView();schedView();ttView();budgetView();bucketView();huntView();todoView();sheetView()}
+
+const VIEWS=['home','schedule','timetable','budget','bucket','hunt','todo','around','info'];
+function route(){
+  const h0=location.hash.slice(1),h=h0==='travel'?'bucket':h0,v=VIEWS.includes(h)?h:'home';
+  document.querySelectorAll('[data-v]').forEach(s=>{s.hidden=s.dataset.v!==v});
+  $('bar').hidden=v==='home';$('barT').textContent=TITLES[v]||'';
+}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const ev=t.closest('[data-ev]');if(ev){openSheet(ev.dataset.ev);return}
+  const hr=t.closest('.row.hunt');if(hr&&!t.closest('label.chk')&&!t.closest('[data-del]')){const cb=hr.querySelector('[data-got]');if(cb)cb.click();return}
+  const inf=t.closest('[data-info]');if(inf){openInfo(inf.dataset.info);return}
+  const del=t.closest('[data-del]');if(del){put('items',del.dataset.del,null);return}
+  const ch=t.closest('#chips button');if(ch){filt=ch.dataset.f;schedView();return}
+  const tc=t.closest('#tchips button');if(tc){tfilt=tc.dataset.t;bucketView();return}
+  const sv=t.closest('[data-save]');if(sv){const id=sv.dataset.save;put('ticks',id,S.ticks[id]?null:{id,done:true});return}
+  const pl=t.closest('[data-plan]');if(pl){closeSheet();const x=TRIPS.find(y=>y.id===pl.dataset.plan);location.hash='schedule';setTimeout(()=>{$('pTitle').value=x?x.name+' trip':'';$('addPlanH').scrollIntoView({block:'start'});$('pDate').focus()},30);return}
+  if(t.id==='shClose'||t===$('sheet')){closeSheet();return}
+  if(t.id==='shEdit'){startEdit();return}
+  if(t.id==='eCancel'){editing=false;sheetView();return}
+  if(t.id==='shDel'){const id=cur;closeSheet();put('items',id,null);return}
+});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeSheet()});
+document.addEventListener('change',e=>{
+  const t=e.target,d=t.dataset;
+  if(d.tick)put('ticks',d.tick,t.checked?{id:d.tick,done:true}:null);
+  else if(d.got&&S.items[d.got])put('items',d.got,Object.assign({},S.items[d.got],{got:t.checked}));
+  else if(d.tdone&&S.items[d.tdone])put('items',d.tdone,Object.assign({},S.items[d.tdone],{done:t.checked}));
+  else if(d.cat){S.set.cats=Object.assign({},S.set.cats||{},{[d.cat]:parseFloat(t.value)||0});putSet()}
+  else if(t.id==='rate'){S.set.rate=parseFloat(t.value)||0;putSet()}
+  else if(t.id==='homeAddr'||t.id==='flyDate'||t.id==='leaveDate'){S.set[{homeAddr:'home',flyDate:'fly',leaveDate:'leave'}[t.id]]=t.value.trim();putSet()}
+});
+$('fEv').addEventListener('submit',e=>{
+  e.preventDefault();
+  const ev=evs().find(x=>x.id===cur);if(!ev)return;
+  const base={time:$('eTime').value,address:$('eAddr').value.trim(),budget:parseFloat($('eBud').value)||0,note:$('eNote').value.trim()};
+  if(ev.k==='plan'){
+    const title=$('eTitle').value.trim(),date=$('eDate').value;
+    if(!title){$('eTitle').focus();return}if(!date){$('eDate').focus();return}
+    put('items',cur,Object.assign({},S.items[cur]||{},base,{title,date}));
+  }else put('ev',cur,Object.assign({id:cur},base));
+  editing=false;sheetView();
+});
+function add(form,build){
+  $(form).addEventListener('submit',e=>{e.preventDefault();const o=build();if(!o)return;const id=newId();o.id=id;o.created=Date.now();put('items',id,o);$(form).reset();if(form==='fSpend'){$('sDate').value=today();$('sCat').value='Food'}if(form==='fHunt')$('hGroup').value='Other';});
+}
+add('fPlan',()=>({kind:'plan',date:$('pDate').value,time:$('pTime').value,title:$('pTitle').value.trim(),address:$('pAddr').value.trim(),budget:parseFloat($('pBud').value)||0,note:$('pNote').value.trim()}));
+add('fClass',()=>{const days=['M','T','W','R','F'].filter(c=>$('d'+c).checked).join('');if(!days){$('dM').focus();return null}return {kind:'class',title:$('cTitle').value.trim(),days,start:$('cStart').value,end:$('cEnd').value,type:$('cType').value,room:$('cRoom').value.trim()}});
+add('fSpend',()=>({kind:'spend',amt:parseFloat($('sAmt').value)||0,cat:$('sCat').value,date:$('sDate').value,note:$('sNote').value.trim()}));
+add('fHunt',()=>({kind:'shop',group:$('hGroup').value,name:$('hName').value.trim(),spec:$('hSpec').value.trim(),max:parseFloat($('hMax').value)||0,where:$('hWhere').value.trim(),got:false}));
+add('fTodo',()=>({kind:'todo',text:$('tText').value.trim(),done:false}));
+
+buildCats();
+$('sDate').value=today();
+route();render();
+
+const docsOf=s=>{const o={};(s.docs||[]).forEach(x=>{const v=x.data();if(v){const id=v.id||x.id;o[id]=Object.assign({},v,{id})}});return o};
+const FBCONFIG={apiKey:"AIzaSyBnBmx4-1O7gzuU4pJagaKVHitbHTm9-JA",authDomain:"usa-term.firebaseapp.com",projectId:"usa-term",storageBucket:"usa-term.firebasestorage.app",messagingSenderId:"425968385754",appId:"1:425968385754:web:cc6e88a6820b172fbaafe3"};
+function gate(show,msg){$('gate').hidden=!show;if(msg)$('gMsg').textContent=msg}
+function subscribe(){
+  unsubs.forEach(f=>f());unsubs=[];
+  const col=n=>FB.collection(fs,'users',uid,n);
+  const meta={includeMetadataChanges:true};
+  const err=e=>{if(e&&e.code==='permission-denied'){denied=true;status('This Google account isn\u2019t allowed to use this app.')}else status('Couldn\u2019t load your data: '+(e&&e.code||'error'))};
+  unsubs.push(FB.onSnapshot(col('items'),meta,s=>{got=true;S.items=docsOf(s);pending=s.metadata.hasPendingWrites;render();showSync()},err));
+  unsubs.push(FB.onSnapshot(col('ticks'),meta,s=>{S.ticks=docsOf(s);render()},err));
+  unsubs.push(FB.onSnapshot(col('ev'),meta,s=>{S.ev=docsOf(s);render()},err));
+  unsubs.push(FB.onSnapshot(FB.doc(fs,'users',uid,'settings','main'),meta,s=>{if(s.exists()){const v=s.data();S.set=Object.assign({rate:1.28,cats:{}},v,{cats:Object.assign({},v.cats||{})})}render()},err));
+}
+async function signIn(){
+  const prov=new FB.GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});
+  $('gMsg').textContent='Opening Google sign-in\u2026';
+  try{await FB.signInWithPopup(auth,prov)}
+  catch(e){
+    const c=e&&e.code||'';
+    if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment'||c==='auth/cancelled-popup-request'){try{await FB.signInWithRedirect(auth,prov)}catch(e2){$('gMsg').textContent='Sign-in failed: '+(e2.code||e2.message)}}
+    else if(c==='auth/network-request-failed')$('gMsg').textContent='You\u2019re offline. Connect to the internet to sign in the first time.';
+    else if(c==='auth/popup-closed-by-user')$('gMsg').textContent='Sign-in was closed. Tap the button to try again.';
+    else $('gMsg').textContent='Sign-in failed: '+(c||e.message);
+  }
+}
+function boot(){
+  if(LOCAL){lsLoad();render();showSync();$('whoAmI').textContent='Test mode';return}
+  const app=FB.initializeApp(FBCONFIG);
+  try{fs=FB.initializeFirestore(app,{localCache:FB.persistentLocalCache({tabManager:FB.persistentMultipleTabManager()})})}
+  catch(e){fs=FB.initializeFirestore(app,{})}
+  auth=FB.getAuth(app);
+  FB.getRedirectResult(auth).catch(()=>{});
+  $('gIn').addEventListener('click',signIn);
+  $('signOutBtn').addEventListener('click',()=>{if(confirm('Sign out on this device?'))FB.signOut(auth)});
+  FB.onAuthStateChanged(auth,u=>{
+    if(u){uid=u.uid;denied=false;$('whoAmI').textContent=u.email||'Signed in';gate(false);subscribe()}
+    else{uid=null;unsubs.forEach(f=>f());unsubs=[];S.items={};S.ticks={};S.ev={};render();gate(true,'Sign in to load your schedule, budget and lists.');status('Signed out.')}
+  });
+}
+// backup / import
+$('exportBtn').addEventListener('click',()=>{
+  const blob=new Blob([JSON.stringify({items:S.items,ticks:S.ticks,ev:S.ev,settings:S.set},null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='usa-term-backup-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+});
+$('importFile').addEventListener('change',async e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  const msg=$('importMsg');
+  try{
+    const d=JSON.parse(await f.text());
+    const ops=[];
+    for(const col of ['items','ticks','ev'])for(const [id,v] of Object.entries(d[col]||{}))ops.push([col+'/'+id,Object.assign({},v,{id})]);
+    if(d.settings)ops.push(['settings/main',d.settings]);
+    if(LOCAL||!fs||!uid){for(const [p,v] of ops){const [c,id]=p.split('/');if(c==='settings')S.set=Object.assign(S.set,v);else S[c][id]=v}lsSave();render()}
+    else{for(let i=0;i<ops.length;i+=400){const b=FB.writeBatch(fs);ops.slice(i,i+400).forEach(([p,v])=>b.set(dref(p),v,{merge:true}));b.commit().catch(err=>{msg.textContent='Import failed: '+(err.code||err.message)})}}
+    msg.textContent='Imported '+ops.length+' records.';
+  }catch(err){msg.textContent='That file couldn\u2019t be read: '+err.message}
+  e.target.value='';
+});
+if('serviceWorker' in navigator&&!LOCAL)navigator.serviceWorker.register('sw.js').catch(()=>{});
+boot();
+}
+</script>
+
+</body>
+</html>
