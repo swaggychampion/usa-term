@@ -573,7 +573,7 @@ function schedView(){
   document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',b.dataset.f===filt));
 }
 const DAYS=[['M','Mon'],['T','Tue'],['W','Wed'],['R','Thu'],['F','Fri']];
-const PAL=['#f26a2e','#8a6be0','#f5c518','#3d8ef0','#3fae5f','#e5534b','#2fa57a','#4fb6e8'];
+const PAL=['#f26a2e','#9bd03a','#f5c518','#3d8ef0','#3fae5f','#e5534b','#2fa57a','#4fb6e8'];
 const mins=t=>{const p=String(t||'0:0').split(':').map(Number);return p[0]*60+(p[1]||0)};
 function courseColor(title){const codes=[...new Set(items('class').map(i=>i.title))].sort();return PAL[Math.max(0,codes.indexOf(title))%PAL.length]}
 function mergedOn(letter){
