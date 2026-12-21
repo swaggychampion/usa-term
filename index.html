@@ -84,6 +84,7 @@ button.ghost{background:var(--soft);color:var(--ink)}
 .big2{font-size:clamp(30px,8vw,40px);font-weight:600;margin:22px 0 4px;letter-spacing:-.02em}
 .kd{display:grid;gap:8px;margin-top:8px}
 .kd div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;background:var(--sur);border-radius:14px;padding:12px 14px}
+.kd div.hol{grid-template-columns:minmax(0,1fr);gap:2px}.kd div.hol span{text-align:left}
 .kd b{font-weight:500}.kd span{color:var(--mut);font-size:14px;text-align:right;overflow-wrap:anywhere}
 .acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .btnlike{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;background:var(--soft);color:var(--ink);font-weight:500;cursor:pointer;text-align:center;font-size:15px;padding:0 8px}
@@ -542,8 +543,8 @@ function homeView(){
   $('cdBig').textContent=big;$('tInfo').textContent=big.replace(' until you fly',' to take-off').replace(' until classes',' to classes');
   const KD=[['Fly out',FLY],['Classes start',CLASS],['Add / drop deadline','2027-01-15'],['Last day of classes','2027-03-12'],['Finals','2027-03-15','15 \u2013 19 Mar'],['Leave the US by',LEAVE]];
   $('keyDates').innerHTML=KD.map(k=>{if(!k[1])return '<div><b>'+k[0]+'</b><span>Not set</span></div>';const p=parse(k[1]),x=daysTo(k[1]);return '<div><b>'+k[0]+'</b><span>'+(k[2]||p.getDate()+' '+MON[p.getMonth()])+' \u00b7 '+(x>0?'in '+x+'d':x===0?'today':'done')+'</span></div>'}).join('');
-  const HOL=[['Christmas','2026-12-25','UC holiday'],['New Year\u2019s Day','2027-01-01','UC holiday'],['Martin Luther King Jr. Day','2027-01-18','No classes'],['Lunar New Year','2027-02-06','Not a US holiday'],['Presidents\u2019 Day','2027-02-15','No classes'],['Spring break','2027-03-20','After finals','20 \u2013 28 Mar'],['Cesar Chavez Day','2027-03-26','UC holiday, during spring break']];
-  $('holidays').innerHTML=HOL.map(h=>{const p=parse(h[1]),x=daysTo(h[1]);return '<div><b>'+h[0]+'</b><span>'+(h[3]||DOW[p.getDay()]+' '+p.getDate()+' '+MON[p.getMonth()])+' \u00b7 '+h[2]+(x<0?' \u00b7 done':'')+'</span></div>'}).join('');
+  const HOL=[['Christmas','2026-12-25','UC holiday'],['New Year\u2019s Day','2027-01-01','UC holiday'],['Martin Luther King Jr. Day','2027-01-18','No classes'],['Lunar New Year','2027-02-06','Not a US holiday'],['Presidents\u2019 Day','2027-02-15','No classes'],['Spring break','2027-03-20','After finals','20 \u2013 28 Mar'],['Cesar Chavez Day','2027-03-26','UC holiday (spring break)']];
+  $('holidays').innerHTML=HOL.map(h=>{const p=parse(h[1]),x=daysTo(h[1]);return '<div class="hol"><b>'+h[0]+'</b><span>'+(h[3]||DOW[p.getDay()]+' '+p.getDate()+' '+MON[p.getMonth()])+' \u00b7 '+h[2]+(x<0?' \u00b7 done':'')+'</span></div>'}).join('');
   $('alert').innerHTML=t<='2027-01-03'?'<p class="note">Unitrans buses run weekends only until 3 Jan, with none on 24, 25, 31 Dec or 1 Jan.</p>':'';
   $('tSched').textContent=up.length?up[0].title:'Nothing coming up';
   const nc=items('class').length;
@@ -572,7 +573,7 @@ function schedView(){
   document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',b.dataset.f===filt));
 }
 const DAYS=[['M','Mon'],['T','Tue'],['W','Wed'],['R','Thu'],['F','Fri']];
-const PAL=['#f26a2e','#f5c518','#3d8ef0','#3fae5f','#8a6be0','#e5534b','#2fa57a','#4fb6e8'];
+const PAL=['#f26a2e','#8a6be0','#f5c518','#3d8ef0','#3fae5f','#e5534b','#2fa57a','#4fb6e8'];
 const mins=t=>{const p=String(t||'0:0').split(':').map(Number);return p[0]*60+(p[1]||0)};
 function courseColor(title){const codes=[...new Set(items('class').map(i=>i.title))].sort();return PAL[Math.max(0,codes.indexOf(title))%PAL.length]}
 function mergedOn(letter){
