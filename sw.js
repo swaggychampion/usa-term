@@ -1,5 +1,5 @@
 // Offline support: keeps a copy of the app on the phone so it opens with no signal.
-const VERSION = 'usa-term-v13';
+const VERSION = 'usa-term-v14';
 const SHELL = ['./', './index.html', './vendor/firebase.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
