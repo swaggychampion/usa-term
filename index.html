@@ -103,6 +103,9 @@ button.ghost{background:var(--soft);color:var(--ink)}
     <div><b>University</b><span>UC Davis, Winter 2027</span></div>
     <div><b>Home</b><span id="infoHome">Not set</span></div>
   </div>
+  <h2>Offline check</h2>
+  <div class="kd" id="offlineCheck"></div>
+  <p class="mut" id="offlineVerdict" style="margin:8px 2px 0"></p>
   <h2>Account and data</h2>
   <div class="kd">
     <div><b>Signed in as</b><span id="whoAmI">—</span></div>
@@ -492,6 +495,21 @@ function sync(path,obj){
   p.catch(e=>{if(e&&e.code==='permission-denied'){denied=true;status('This Google account isn\u2019t allowed to use this app.')}else status('Couldn\u2019t save that change: '+(e&&e.code||'error'))});
   showSync();
 }
+async function offlineCheck(){
+  const box=$('offlineCheck');if(!box)return;
+  const row=(ok,label,note)=>'<div class="hol"><b>'+(ok?'\u2705 ':'\u23f3 ')+label+'</b><span>'+note+'</span></div>';
+  let sw=false,cached=false;
+  try{sw=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);const ks=await caches.keys();for(const k of ks){const c=await caches.open(k);if(await c.match('./vendor/firebase.js')&&await c.match('./index.html')){cached=true;break}}}catch(e){}
+  const signed=LOCAL||!!uid;
+  const n=Object.keys(S.items).length;
+  const rows=[
+    row(sw&&cached,'App saved on this phone',sw&&cached?'Opens with no signal':'Open the app once with internet, then close and reopen it'),
+    row(signed,'Signed in',signed?'Stays signed in offline':'Sign in with Google while online'),
+    row(got&&n>0,'Your data saved on this phone',got&&n>0?n+' items ready':'Open the app online after signing in so your data downloads')
+  ];
+  box.innerHTML=rows.join('');
+  $('offlineVerdict').textContent=sw&&cached&&signed&&got&&n>0?'You\u2019re ready to use this offline. Changes you make with no signal will sync when you\u2019re back online.':'Not ready yet. Follow the steps above while you have internet.';
+}
 function showSync(){
   if(LOCAL){status('Test mode: saved on this device only.');return}
   if(denied)return;
@@ -706,7 +724,7 @@ function startEdit(){
   editing=true;sheetView();$('eTime').focus();
 }
 
-function render(){FLY=S.set.fly||'';LEAVE=S.set.leave||'';homeInfo();homeView();schedView();ttView();budgetView();bucketView();huntView();todoView();sheetView()}
+function render(){FLY=S.set.fly||'';LEAVE=S.set.leave||'';offlineCheck();homeInfo();homeView();schedView();ttView();budgetView();bucketView();huntView();todoView();sheetView()}
 
 const VIEWS=['home','schedule','timetable','budget','bucket','hunt','todo','around','info'];
 function route(){
