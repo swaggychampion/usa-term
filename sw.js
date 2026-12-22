@@ -1,5 +1,5 @@
 // Offline support: keeps a copy of the app on the phone so it opens with no signal.
-const VERSION = 'usa-term-v15';
+const VERSION = 'usa-term-v16';
 const SHELL = ['./', './index.html', './vendor/firebase.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -30,6 +30,7 @@ self.addEventListener('fetch', e => {
   const same = url.origin === location.origin;
   const font = /^fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (!same && !font) return; // Firebase traffic goes straight to the network
+  if (same && url.pathname.includes('/learn/')) return; // the Learn app has its own offline script
 
   // Big files that rarely change: use the saved copy first.
   if (font || url.pathname.includes('/vendor/') || url.pathname.endsWith('.png')) {

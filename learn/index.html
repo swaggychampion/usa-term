@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Learn</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161615" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#161615);--sur:light-dark(#fff,#1f1f1d);--soft:light-dark(#efede7,#282825);--ink:light-dark(#2a2926,#e9e7e2);--mut:light-dark(#86827a,#9c988f);--line:light-dark(#e9e6df,#2e2d2a);--acc:light-dark(#3d7fe0,#7fb0f2);--accs:light-dark(#e6eefb,#1d2a3d);--ok:light-dark(#2f8f5b,#7fd3a3);--oks:light-dark(#e4f3ea,#1c2e24);--bad:light-dark(#c2452f,#f0937f);--bads:light-dark(#fbe9e5,#33201b);--code:light-dark(#f3f1ec,#232321)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:600;line-height:1.2;margin:0;letter-spacing:-.01em}
+h2{font-size:18px;margin:28px 0 12px}
+main{max-width:760px;margin:0 auto;padding:0 18px 60px}
+a{color:var(--acc)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;border-radius:12px;border:0;padding:0 16px;cursor:pointer;background:var(--acc);color:#fff;font-weight:500}
+button.ghost{background:var(--soft);color:var(--ink)}
+.mut{color:var(--mut);font-size:14px}
+.card{background:var(--sur);border-radius:18px;padding:16px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+code,pre,textarea.ed{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bar .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:4px;padding:6px 8px}
+.bar a{color:var(--ink);text-decoration:none;font-size:26px;line-height:1;width:44px;height:44px;display:grid;place-items:center;border-radius:12px}
+.bar h1{font-size:18px}
+.top{padding:30px 0 4px}
+.top h1{font-size:28px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;background:var(--sur);border-radius:20px;padding:14px;color:var(--ink);text-decoration:none;min-height:132px}
+.tile .ic{width:40px;height:40px;border-radius:12px;background:var(--c);display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;margin-bottom:auto}
+.tile b{font-size:16px;margin-top:12px}
+.tile span{font-size:13px;color:var(--mut)}
+.meter{height:6px;border-radius:3px;background:var(--soft);overflow:hidden;width:100%;margin-top:6px}
+.meter i{display:block;height:100%;background:var(--c,var(--acc))}
+</style>
+<header class="bar" id="bar" hidden><div class="in"><a href="#home" id="back" aria-label="Back">&lsaquo;</a><h1 id="barT"></h1></div></header>
+<main>
+
+<section data-v="home">
+  <div class="top"><p class="mut" style="margin:0">Learn by tracing your own apps</p><h1>Learn</h1></div>
+  <nav class="tiles">
+    <a class="tile" href="#lessons" style="--c:#3d7fe0"><div class="ic">&#8644;</div><b>How apps work</b><span id="tLes"></span><div class="meter"><i id="mLes" style="width:0"></i></div></a>
+    <a class="tile" href="#python" style="--c:#f2a33a"><div class="ic">py</div><b>Practise Python</b><span id="tPy"></span><div class="meter"><i id="mPy" style="width:0"></i></div></a>
+    <a class="tile" href="#review" style="--c:#46a83c"><div class="ic">&#10227;</div><b>Flashcards</b><span id="tRev"></span></a>
+    <a class="tile" href="#play" style="--c:#8a6be0"><div class="ic">&gt;_</div><b>Playground</b><span>Run any Python</span></a>
+  </nav>
+  <h2>Offline check</h2>
+  <div class="card" id="offline"></div>
+  <p class="mut" style="margin-top:22px">Progress is saved on this device.</p>
+</section>
+
+<style>
+.list{display:grid;gap:8px}
+.li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--sur);border-radius:16px;padding:12px 14px;color:var(--ink);text-decoration:none;min-height:64px}
+.li .n{width:32px;height:32px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--mut)}
+.li.done .n{background:var(--oks);color:var(--ok)}
+.li b{font-weight:500;display:block}.li small{color:var(--mut);font-size:13px}
+.li .chev{color:var(--mut);font-size:20px}
+</style>
+<section data-v="lessons" hidden><div class="list" id="lesList" style="margin-top:14px"></div></section>
+
+<style>
+.lesson p{margin:0 0 12px}
+.lesson .pt{background:var(--sur);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--accs);border-radius:16px;padding:12px;margin:6px 0 14px}
+.flow span{background:var(--sur);border-radius:10px;padding:6px 10px;font-size:14px;font-weight:500}
+.flow i{font-style:normal;color:var(--acc);font-weight:600}
+pre{background:var(--code);border-radius:12px;padding:12px;overflow-x:auto;font-size:13.5px;line-height:1.5;margin:0 0 12px}
+.q{background:var(--sur);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.q p{font-weight:500;margin:0 0 10px}
+.opts{display:grid;gap:6px}
+.opts button{background:var(--soft);color:var(--ink);text-align:left;font-weight:400;padding:10px 14px;line-height:1.35}
+.opts button.right{background:var(--oks);color:var(--ok);font-weight:500}
+.opts button.wrong{background:var(--bads);color:var(--bad)}
+.exp{margin:10px 0 0;font-size:14px;color:var(--mut)}
+.score{background:var(--oks);color:var(--ok);border-radius:14px;padding:12px 14px;font-weight:500}
+.nav2{display:flex;gap:8px;margin-top:16px}.nav2 a{flex:1}.nav2 button{width:100%}
+</style>
+<section data-v="lesson" hidden><div class="lesson" id="lesBody"></div></section>
+
+<section data-v="python" hidden>
+  <p class="mut" style="margin:14px 2px 10px">Each one is a small function from your own apps. Write it, run the tests, get them all green.</p>
+  <div class="list" id="exList"></div>
+</section>
+
+<style>
+.ed{width:100%;min-height:220px;resize:vertical;border:1px solid var(--line);border-radius:14px;background:var(--code);padding:12px;font-size:14px;line-height:1.5;tab-size:4;white-space:pre;overflow-wrap:normal;overflow-x:auto}
+.ed:focus{outline:2px solid var(--acc);outline-offset:0}
+.btns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.btns button{padding:0 6px;font-size:14px}
+@media(max-width:420px){.btns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.out{margin-top:12px;display:grid;gap:6px}
+.t{border-radius:12px;padding:10px 12px;font-size:14px;background:var(--soft)}
+.t.ok{background:var(--oks);color:var(--ok)}.t.no{background:var(--bads);color:var(--bad)}
+.t code{font-size:13px;word-break:break-word}
+.t .d{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.term{white-space:pre-wrap;background:var(--code);border-radius:12px;padding:10px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;margin:0}
+.hint{background:var(--accs);border-radius:12px;padding:10px 12px;font-size:14px}
+.status{font-size:13px;color:var(--mut);margin-top:8px}
+</style>
+<section data-v="ex" hidden><div id="exBody"></div></section>
+
+<section data-v="play" hidden>
+  <p class="mut" style="margin:14px 2px 10px">Try anything. Use print() to see output.</p>
+  <textarea class="ed" id="playEd" spellcheck="false" autocapitalize="off" autocomplete="off">readings = [22.1, 22.4, 23.0, 31.5, 24.2]
+for i, r in enumerate(readings):
+    flag = "  <- too hot" if r > 30 else ""
+    print(i, r, flag)</textarea>
+  <div class="btns" style="grid-template-columns:1fr 1fr"><button id="playRun">Run</button><button class="ghost" id="playClear">Clear output</button></div>
+  <p class="status" id="playStatus"></p>
+  <pre class="term" id="playOut" hidden></pre>
+</section>
+
+<style>
+.fc{background:var(--sur);border-radius:22px;min-height:220px;display:grid;place-items:center;text-align:center;padding:24px;cursor:pointer;margin-top:14px;user-select:none}
+.fc b{font-size:22px;font-weight:600}
+.fc p{margin:0;font-size:17px;line-height:1.5}
+.fc small{display:block;color:var(--mut);font-size:12px;margin-top:14px}
+</style>
+<section data-v="review" hidden>
+  <p class="mut" style="margin:14px 2px 0" id="revInfo"></p>
+  <div class="fc" id="fc" role="button" tabindex="0"></div>
+  <div class="btns" style="grid-template-columns:1fr 1fr" id="fcBtns"><button class="ghost" id="fcAgain">Again</button><button id="fcGot">Got it</button></div>
+  <p class="mut" style="margin-top:12px"><a href="#" id="fcReset">Reset flashcards</a></p>
+</section>
+
+</main>
+
+<script type="module">
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- content: how apps work ---------- */
+const LESSONS=[
+{id:'l1',t:'Front end and back end',s:'The two halves of every app',
+ body:[
+ 'Every app has two halves. The <b>front end</b> is what you see and tap. It runs on your phone and is made of HTML (structure), CSS (looks) and JavaScript (logic).',
+ 'The <b>back end</b> lives on servers. It stores data, checks who you are and keeps your devices in sync.',
+ 'In your USA term app, the tiles, timetable grid and colours are the front end (files on GitHub). Your classes, flight and wishlist are the back end (Firebase).',
+ 'Keeping them separate means the look can be redesigned without touching your data, and your data stays safe even if the front end has a bug.'],
+ flow:['Your phone (front end)','Internet','Firebase (back end)'],
+ quiz:[
+  ['You change EEC 134A from purple to green. Which half changed?',['The front end','The back end','Both'],0,'Colours are code in the front end. Your class data didn\u2019t change.'],
+  ['Where is your EEC 134A class stored?',['In your Firebase database','In the app\u2019s code on GitHub','Only in the phone\u2019s memory'],0,'Data lives in the back end, which is why it reached your phone through an import.'],
+  ['Which language decides what happens when you tap?',['JavaScript','HTML','CSS'],0,'HTML is structure, CSS is looks, JavaScript is behaviour.']],
+ cards:[['Front end','The part you see and tap. Runs on your device: HTML, CSS, JavaScript.'],['Back end','The part on servers: stores data, checks who you are, syncs devices.']]},
+{id:'l2',t:'Events and listeners',s:'Nothing runs until something happens',
+ body:[
+ 'Apps mostly wait. Code runs when an <b>event</b> happens: a tap, a key press, a timer, data arriving, the internet coming back.',
+ 'A <b>listener</b> is code that says \u201cwhen this happens, run that\u201d. It\u2019s the same idea as an interrupt on your STM32: the hardware raises a signal, your interrupt handler runs.',
+ 'Your USA app has one listener that catches every tap, then works out which row you touched:'],
+ code:"document.addEventListener('click', e => {\n  const row = e.target.closest('.row.hunt');\n  if (row) toggleFound(row);\n});",
+ flow:['Tap','Event','Listener','Your code runs'],
+ quiz:[
+  ['On a microcontroller, the closest thing to an event listener is\u2026',['An interrupt handler','main()','A GPIO pin'],0,'Both wait for a signal and run a small piece of code when it arrives.'],
+  ['What is an event?',['Something that happened that code can react to','A file saved to disk','A kind of database'],0,'Taps, key presses, timers and network changes are all events.'],
+  ['Your app listens for the \u201conline\u201d event. When does that code run?',['When the phone gets internet back','Every second','When you sign in'],0,'That\u2019s how the app knows to say \u201cSynced\u201d again after a flight.']],
+ cards:[['Event','Something that happened (tap, timer, data arriving) that code can react to.'],['Listener','Code registered to run when a specific event happens. Like an interrupt handler.']]},
+{id:'l3',t:'State and render',s:'One source of truth',
+ body:[
+ 'An app keeps everything it currently knows in one place, called <b>state</b>. In your USA app that\u2019s an object called <code>S</code>: your items, ticks and settings.',
+ 'The screen is drawn from state by a function called <code>render()</code>. The rule: never edit the screen directly. Change the state, then redraw.',
+ 'Why: ticking Charizard VSTAR changes <code>S</code> once, and <code>render()</code> updates the row, the \u201c16 to find\u201d count and the home tile together, so they can never disagree.'],
+ code:"function put(col, id, obj) {\n  S[col][id] = obj;   // 1. change state\n  render();           // 2. redraw from state\n  sync(col + '/' + id, obj); // 3. save\n}",
+ flow:['Event','Change state (S)','render()','Screen'],
+ quiz:[
+  ['You tick an item, but the home tile still says \u201c17 to find\u201d. What probably went wrong?',['The screen was edited without re-rendering from state','Firebase is down','The font didn\u2019t load'],0,'If everything is drawn from the same state, every view updates together.'],
+  ['In the USA app, what is S?',['The app\u2019s state: everything it currently knows','The server','A CSS file'],0,''],
+  ['What does render() do?',['Redraws the screen from state','Saves to the cloud','Signs you in'],0,'Saving is a separate step (sync).']],
+ cards:[['State','Everything the app currently knows, kept in one place.'],['Render','Redraw the screen from state. Change state, then render.']]},
+{id:'l4',t:'Where data lives',s:'Memory, device storage, cloud',
+ body:[
+ '<b>Memory</b> is instant but disappears when the app closes. <b>Device storage</b> (a small database inside the browser) survives closing, but only on that phone. The <b>cloud</b> (Firebase) survives losing your phone and is shared between devices, but needs internet.',
+ 'Your app uses all three: <code>S</code> in memory for speed, a copy on the phone so it works offline, and Firebase as the master copy.',
+ 'EE version: registers and SRAM, flash, and a server.'],
+ flow:['Memory: fastest','Phone storage: survives closing','Cloud: survives losing the phone'],
+ quiz:[
+  ['Which copy survives you dropping your phone in the sea?',['The cloud','Memory','Phone storage'],0,''],
+  ['Which is fastest to read?',['Memory','Phone storage','The cloud'],0,'That\u2019s why the screen is drawn from memory.'],
+  ['Why keep a copy on the phone as well as in the cloud?',['So it opens instantly and works offline','To make it public','GitHub needs it'],0,'']],
+ cards:[['Memory vs storage','Memory is fast and temporary; storage survives closing the app.'],['Cloud','A copy on servers: shared between devices, survives losing one, needs internet.']]},
+{id:'l5',t:'Sync and offline-first',s:'Save here first, upload later',
+ body:[
+ '<b>Offline-first</b> means saving on the phone first and uploading later. The app never waits for the internet before updating your screen.',
+ 'Changes wait in an <b>upload queue</b>. When the \u201conline\u201d event fires, the queue is sent. WhatsApp\u2019s clock icon is the same thing: your message is in the queue.',
+ 'Your other devices hold a <b>live listener</b> (a subscription). When data changes, the server pushes it to them, usually within a second.'],
+ code:"onSnapshot(collection(db, 'users', me, 'items'), snap => {\n  S.items = readAll(snap);\n  render();\n});",
+ flow:['Tick on plane','Saved on phone','Queue waits','Land: upload','Laptop updates'],
+ quiz:[
+  ['You tick an item on the plane. When does your laptop see it?',['After you land and the phone uploads','Straight away','Never'],0,'The upload step waits for signal; everything before it happens on the phone.'],
+  ['What does a live listener do?',['Gets pushed updates whenever the data changes','Checks once an hour','Deletes old data'],0,''],
+  ['Offline-first means\u2026',['Save locally first, sync later','The app only works offline','It never uses the cloud'],0,'']],
+ cards:[['Offline-first','Save on the device first; upload when there\u2019s internet.'],['Upload queue','Changes waiting to be sent to the server.'],['Live listener','A subscription: the server pushes changes to you as they happen.']]},
+{id:'l6',t:'Sign-in and security rules',s:'Who are you, and are you allowed?',
+ body:[
+ 'Signing in proves who you are once. You get a <b>token</b>: a signed digital pass that your phone attaches to every request.',
+ 'The server never trusts the app. <b>Security rules</b> on the server check the pass on every read and write: right person, own folder.',
+ 'Your rule says only your own Gmail account can touch your folder. That\u2019s why your public GitHub code is safe: copying the code doesn\u2019t give anyone your pass.'],
+ code:"allow read, write: if request.auth != null\n  && request.auth.uid == uid\n  && request.auth.token.email == \"you@gmail.com\";",
+ flow:['Request + token','Rules check','Allowed','Database'],
+ quiz:[
+  ['Someone copies your app\u2019s code from GitHub. Can they read your data?',['No, the rules need your sign-in token','Yes, the code contains it','Only on weekends'],0,'Code is public; the pass is not.'],
+  ['What is a token?',['A signed pass proving who you are','A password stored in the app','A type of database'],0,''],
+  ['Where are security rules checked?',['On the server','On your phone','On GitHub'],0,'Anything checked only on the phone could be bypassed.']],
+ cards:[['Token','A signed digital pass proving who you are, sent with every request.'],['Security rules','Server-side checks on every read and write. The server never trusts the app.']]},
+{id:'l7',t:'Git, GitHub and hosting',s:'How an update reaches your phone',
+ body:[
+ '<b>Git</b> tracks history. Each <b>commit</b> is a saved snapshot with a message. <b>GitHub</b> stores repositories online, and <b>GitHub Pages</b> serves a repository as a website.',
+ 'Every update to your app goes: edit files \u2192 commit \u2192 push \u2192 Pages rebuilds (about a minute) \u2192 your phone fetches the new version next time it opens online.',
+ 'A <b>service worker</b> is a helper script that sits between the app and the internet. It keeps a saved copy so the app opens offline. It\u2019s also why an update sometimes needs two opens: it shows the saved copy first, then swaps in the new one.'],
+ flow:['Edit','Commit','Push','Pages','Service worker','Your phone'],
+ quiz:[
+  ['What is a commit?',['A saved snapshot of changes with a message','A deleted file','A user account'],0,''],
+  ['Why might an update need two opens to show?',['The service worker shows the saved copy first, then fetches the new one','GitHub is slow','Your phone is full'],0,''],
+  ['Which piece makes the app open with no signal?',['The service worker\u2019s saved copy','The security rules','Git'],0,'']],
+ cards:[['Commit','A saved snapshot of changes, with a message.'],['Push','Send your commits to GitHub.'],['Service worker','A helper between app and internet that keeps a saved copy for offline use.']]},
+{id:'l8',t:'When two devices disagree',s:'Sync conflicts',
+ body:[
+ '<b>Last write wins:</b> whichever change reaches the server last overwrites the other. Not the one made last, the one that <i>arrives</i> last.',
+ 'Your Charizard example: deleted on the laptop at home, ticked on the phone in the air. The phone\u2019s version arrives after landing, so Charizard comes back.',
+ 'Fixes real apps use: <b>timestamps</b> (compare when each change was made), <b>tombstones</b> (mark items deleted instead of erasing them), or <b>asking the human</b>, like Git\u2019s merge conflicts.'],
+ flow:['Laptop: delete','Phone (offline): tick','Phone uploads last','Tick wins'],
+ quiz:[
+  ['Under last write wins, the winner is\u2026',['The change that reaches the server last','The change made most recently','Always the laptop'],0,''],
+  ['A tombstone is\u2026',['A marker saying an item was deleted','A backup file','An error message'],0,'A late update then knows it\u2019s editing something already deleted.'],
+  ['How does Git handle two people changing the same line?',['A merge conflict: a human decides','The newest one silently wins','It deletes both'],0,'']],
+ cards:[['Last write wins','The change that reaches the server last overwrites the others.'],['Tombstone','A marker that an item was deleted, instead of erasing it.'],['Merge conflict','Git stops and asks a human when two changes clash.']]},
+{id:'l9',t:'Same shape, IoT edition',s:'From sensor to dashboard',
+ body:[
+ 'An IoT system has the same pieces. The <b>sensor reading</b> is the event. The <b>microcontroller</b> (say an ESP32 running C) holds state. <b>Wi-Fi</b> carries it to a <b>cloud database</b>, and a <b>dashboard</b> on your phone listens for changes.',
+ 'Offline-first for devices: when Wi-Fi drops, buffer readings in flash and upload later. Same idea as your phone on the plane.',
+ '<b>MQTT</b> is a lightweight protocol used in IoT. Devices <i>publish</i> readings to a topic; dashboards <i>subscribe</i> and get pushed updates, just like a live listener.'],
+ flow:['Sensor','ESP32','Wi-Fi (MQTT)','Cloud','Dashboard'],
+ quiz:[
+  ['Your ESP32 loses Wi-Fi for 10 minutes. Good design?',['Buffer readings and upload when it\u2019s back','Drop the readings','Reboot until it works'],0,'Offline-first, device edition.'],
+  ['Subscribing to an MQTT topic is most like\u2026',['A live listener','A commit','A CSS rule'],0,''],
+  ['In a sensor system, what plays the role of your tap?',['A new sensor reading','The Wi-Fi password','The dashboard colour'],0,'It\u2019s the event that starts everything.']],
+ cards:[['MQTT','Lightweight publish/subscribe messaging used by IoT devices.'],['Publish/subscribe','Senders publish to a topic; anyone subscribed gets pushed the message.'],['Buffering','Storing data locally while the link is down, then sending it later.']]}
+];
+
+/* ---------- content: python exercises ---------- */
+const EX=[
+{id:'p1',t:'Convert US$ to S$',fn:'usd_to_sgd',
+ task:'Write <code>usd_to_sgd(amount, rate)</code> that converts US dollars to Singapore dollars and rounds to 2 decimal places. Your Budget tab does exactly this.',
+ start:"def usd_to_sgd(amount, rate):\n    # your code here\n    pass\n",
+ tests:[['usd_to_sgd(10, 1.28)',12.8],['usd_to_sgd(321.58, 1.28)',411.62],['usd_to_sgd(0, 1.28)',0]],
+ hint:'Multiply, then use round(value, 2).',
+ sol:"def usd_to_sgd(amount, rate):\n    return round(amount * rate, 2)\n"},
+{id:'p2',t:'Total spent',fn:'total_spent',
+ task:'Write <code>total_spent(expenses)</code> that adds up a list of amounts. An empty list should give 0.',
+ start:"def total_spent(expenses):\n    total = 0\n    # loop through expenses\n    return total\n",
+ tests:[['total_spent([12.5, 7.25, 30])',49.75],['total_spent([])',0],['total_spent([5])',5]],
+ hint:'for x in expenses: total = total + x. (Python also has sum().)',
+ sol:"def total_spent(expenses):\n    total = 0\n    for x in expenses:\n        total += x\n    return total\n"},
+{id:'p3',t:'Wishlist: how many left?',fn:'left_to_find',
+ task:'Each item is a dictionary like <code>{"name": "Mew ex promo", "got": False}</code>. Write <code>left_to_find(items)</code> that counts the items you haven\u2019t got yet.',
+ start:"def left_to_find(items):\n    count = 0\n    # check each item's 'got' value\n    return count\n",
+ tests:[['left_to_find([{"name": "A", "got": False}, {"name": "B", "got": True}, {"name": "C", "got": False}])',2],['left_to_find([])',0],['left_to_find([{"name": "A", "got": True}])',0]],
+ hint:"if not item['got']: count += 1",
+ sol:"def left_to_find(items):\n    count = 0\n    for item in items:\n        if not item['got']:\n            count += 1\n    return count\n"},
+{id:'p4',t:'24-hour to 12-hour time',fn:'to_12h',
+ task:'Write <code>to_12h(t)</code> that turns <code>"15:10"</code> into <code>"3:10 pm"</code>. Midnight is 12 am and noon is 12 pm.',
+ start:"def to_12h(t):\n    hours, minutes = t.split(':')\n    h = int(hours)\n    # work out am/pm and the 12-hour number\n    return ''\n",
+ tests:[['to_12h("15:10")',"3:10 pm"],['to_12h("08:30")',"8:30 am"],['to_12h("12:00")',"12:00 pm"],['to_12h("00:15")',"12:15 am"]],
+ hint:"suffix = 'am' if h < 12 else 'pm'. Then h % 12, and if that's 0 use 12.",
+ sol:"def to_12h(t):\n    hours, minutes = t.split(':')\n    h = int(hours)\n    suffix = 'am' if h < 12 else 'pm'\n    h12 = h % 12\n    if h12 == 0:\n        h12 = 12\n    return str(h12) + ':' + minutes + ' ' + suffix\n"},
+{id:'p5',t:'How long is the class?',fn:'duration',
+ task:'Write <code>duration(start, end)</code> that returns the length in minutes, e.g. <code>duration("15:10", "17:00")</code> is 110. The timetable uses this to size each block.',
+ start:"def duration(start, end):\n    # convert each time to minutes since midnight first\n    return 0\n",
+ tests:[['duration("15:10", "17:00")',110],['duration("08:30", "09:50")',80],['duration("09:00", "11:50")',170]],
+ hint:'A helper: minutes = h * 60 + m. Then subtract.',
+ sol:"def to_minutes(t):\n    h, m = t.split(':')\n    return int(h) * 60 + int(m)\n\ndef duration(start, end):\n    return to_minutes(end) - to_minutes(start)\n"},
+{id:'p6',t:'Parse a sensor reading',fn:'parse_reading',
+ task:'Your ESP32 sends text like <code>"T=23.5;H=40"</code>. Write <code>parse_reading(s)</code> that returns <code>{"T": 23.5, "H": 40.0}</code> with the values as floats.',
+ start:"def parse_reading(s):\n    result = {}\n    # split on ';' then on '='\n    return result\n",
+ tests:[['parse_reading("T=23.5;H=40")',{"T":23.5,"H":40.0}],['parse_reading("V=3.3")',{"V":3.3}]],
+ hint:"for part in s.split(';'): key, value = part.split('='); result[key] = float(value)",
+ sol:"def parse_reading(s):\n    result = {}\n    for part in s.split(';'):\n        key, value = part.split('=')\n        result[key] = float(value)\n    return result\n"},
+{id:'p7',t:'Smooth noisy readings',fn:'moving_average',
+ task:'Write <code>moving_average(values, n)</code> that returns the average of each window of <code>n</code> readings, rounded to 2 dp. <code>[20, 22, 24, 26]</code> with n=2 gives <code>[21, 23, 25]</code>.',
+ start:"def moving_average(values, n):\n    out = []\n    # for each starting position, average the next n values\n    return out\n",
+ tests:[['moving_average([20, 22, 24, 26], 2)',[21,23,25]],['moving_average([1, 2, 3], 3)',[2]],['moving_average([5, 5, 5, 8], 2)',[5,5,6.5]]],
+ hint:'for i in range(len(values) - n + 1): window = values[i:i+n]',
+ sol:"def moving_average(values, n):\n    out = []\n    for i in range(len(values) - n + 1):\n        window = values[i:i + n]\n        out.append(round(sum(window) / n, 2))\n    return out\n"},
+{id:'p8',t:'Over-temperature alarm',fn:'alarm_points',
+ task:'Write <code>alarm_points(readings, limit)</code> that returns the positions where a reading <i>crosses above</i> the limit (it was at or below before). <code>[20, 31, 32, 25, 33]</code> with limit 30 gives <code>[1, 4]</code>, not 2, because it was already above at position 2.',
+ start:"def alarm_points(readings, limit):\n    points = []\n    above = False\n    # track whether you're already above the limit\n    return points\n",
+ tests:[['alarm_points([20, 31, 32, 25, 33], 30)',[1,4]],['alarm_points([35, 36], 30)',[0]],['alarm_points([10, 20], 30)',[]]],
+ hint:'Like a rising-edge detector: alarm when reading > limit and above was False. Then update above.',
+ sol:"def alarm_points(readings, limit):\n    points = []\n    above = False\n    for i, r in enumerate(readings):\n        now = r > limit\n        if now and not above:\n            points.append(i)\n        above = now\n    return points\n"},
+{id:'p9',t:'Merge lecture + discussion',fn:'merge_blocks',
+ task:'Your timetable joins blocks of the same class when the gap is 15 minutes or less. Write <code>merge_blocks(blocks)</code> for a sorted list of <code>["HH:MM", "HH:MM"]</code> pairs.',
+ start:"def to_minutes(t):\n    h, m = t.split(':')\n    return int(h) * 60 + int(m)\n\ndef merge_blocks(blocks):\n    merged = []\n    # compare each block's start with the last merged block's end\n    return merged\n",
+ tests:[['merge_blocks([["15:10", "16:30"], ["16:40", "17:00"]])',[["15:10","17:00"]]],['merge_blocks([["08:30", "09:50"], ["11:00", "14:50"]])',[["08:30","09:50"],["11:00","14:50"]]],['merge_blocks([])',[]]],
+ hint:'If merged is not empty and to_minutes(start) - to_minutes(merged[-1][1]) <= 15, extend merged[-1][1]. Otherwise append a copy.',
+ sol:"def to_minutes(t):\n    h, m = t.split(':')\n    return int(h) * 60 + int(m)\n\ndef merge_blocks(blocks):\n    merged = []\n    for start, end in blocks:\n        if merged and to_minutes(start) - to_minutes(merged[-1][1]) <= 15:\n            merged[-1][1] = end\n        else:\n            merged.append([start, end])\n    return merged\n"},
+{id:'p10',t:'Last write wins',fn:'resolve',
+ task:'Each change is <code>{"id": ..., "value": ..., "arrived": n}</code> where <code>arrived</code> is when it reached the server. Write <code>resolve(changes)</code> that returns a dict of id \u2192 value, keeping the change that arrived last.',
+ start:"def resolve(changes):\n    final = {}\n    latest = {}\n    # keep the value with the biggest 'arrived' for each id\n    return final\n",
+ tests:[['resolve([{"id": "pk13", "value": "deleted", "arrived": 5}, {"id": "pk13", "value": "got", "arrived": 9}])',{"pk13":"got"}],['resolve([{"id": "a", "value": 1, "arrived": 2}, {"id": "b", "value": 2, "arrived": 1}, {"id": "a", "value": 3, "arrived": 1}])',{"a":1,"b":2}]],
+ hint:"if c['id'] not in latest or c['arrived'] > latest[c['id']]: update both dicts.",
+ sol:"def resolve(changes):\n    final = {}\n    latest = {}\n    for c in changes:\n        i = c['id']\n        if i not in latest or c['arrived'] > latest[i]:\n            latest[i] = c['arrived']\n            final[i] = c['value']\n    return final\n"}
+];
+
+/* ---------- progress (on this device) ---------- */
+const PK='learn-progress-v1';
+let P={les:{},ex:{},code:{},known:{}};
+try{Object.assign(P,JSON.parse(localStorage.getItem(PK)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(PK,JSON.stringify(P))}catch(e){}};
+
+/* ---------- python engine ---------- */
+let worker=null,engine='idle',pend={},seq=0,onEngine=[];
+function setEngine(s){engine=s;onEngine.forEach(f=>f());}
+function startWorker(){
+  if(worker)return;
+  setEngine('loading');
+  worker=new Worker('py-worker.js',{type:'module'});
+  worker.onmessage=e=>{const m=e.data;
+    if(m.type==='ready')setEngine('ready');
+    else if(m.type==='fatal')setEngine('error');
+    else if(m.type==='result'&&pend[m.id]){clearTimeout(pend[m.id].timer);pend[m.id].res(m);delete pend[m.id]}};
+  worker.onerror=()=>setEngine('error');
+}
+function runPy(code,tests){
+  startWorker();
+  return new Promise(res=>{const id=++seq;
+    const timer=setTimeout(()=>{worker.terminate();worker=null;delete pend[id];setEngine('idle');res({results:[],error:'Stopped after 15 seconds. Is there a loop that never ends?',output:''})},engine==='ready'?15000:120000);
+    pend[id]={res,timer};worker.postMessage({id,code,tests});});
+}
+const engineText=()=>engine==='loading'?'Starting Python\u2026 (first time can take a little while)':engine==='error'?'Python couldn\u2019t start. Check your connection the first time, then it works offline.':'';
+
+/* ---------- views ---------- */
+function home(){
+  const ld=LESSONS.filter(l=>P.les[l.id]).length,pd=EX.filter(x=>P.ex[x.id]).length,cards=allCards(),kn=cards.filter(c=>P.known[c.k]).length;
+  $('tLes').textContent=ld+' of '+LESSONS.length+' lessons';$('mLes').style.width=(ld/LESSONS.length*100)+'%';
+  $('tPy').textContent=pd+' of '+EX.length+' solved';$('mPy').style.width=(pd/EX.length*100)+'%';
+  $('tRev').textContent=kn+' of '+cards.length+' known';
+  offlineCheck();
+}
+function lessons(){
+  $('lesList').innerHTML=LESSONS.map((l,i)=>'<a class="li'+(P.les[l.id]?' done':'')+'" href="#lesson-'+l.id+'"><span class="n">'+(P.les[l.id]?'\u2713':i+1)+'</span><span><b>'+l.t+'</b><small>'+l.s+(P.les[l.id]?' \u00b7 '+P.les[l.id]+'/3':'')+'</small></span><span class="chev">\u203a</span></a>').join('');
+}
+let quizState={};
+function lesson(id){
+  const i=LESSONS.findIndex(l=>l.id===id),l=LESSONS[i];if(!l)return go('lessons');
+  quizState={id,ans:{}};
+  $('barT').textContent=(i+1)+'. '+l.t;
+  $('lesBody').innerHTML=
+    l.body.map(p=>'<div class="pt"><p>'+p+'</p></div>').join('')
+    +(l.code?'<pre><code>'+esc(l.code)+'</code></pre>':'')
+    +'<div class="flow">'+l.flow.map(f=>'<span>'+esc(f)+'</span>').join('<i>\u2192</i>')+'</div>'
+    +'<h2>Quick check</h2>'
+    +l.quiz.map((q,qi)=>'<div class="q" data-q="'+qi+'"><p>'+esc(q[0])+'</p><div class="opts">'+shuffle(q[1].map((o,oi)=>[o,oi]),id+qi).map(([o,oi])=>'<button data-o="'+oi+'">'+esc(o)+'</button>').join('')+'</div><p class="exp" hidden></p></div>').join('')
+    +'<div id="qScore"></div>'
+    +'<div class="nav2">'+(i>0?'<a href="#lesson-'+LESSONS[i-1].id+'"><button class="ghost">\u2039 Previous</button></a>':'')+(i<LESSONS.length-1?'<a href="#lesson-'+LESSONS[i+1].id+'"><button class="ghost">Next \u203a</button></a>':'<a href="#review"><button class="ghost">Flashcards \u203a</button></a>')+'</div>';
+}
+function shuffle(a,seed){let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;const r=a.slice();for(let i=r.length-1;i>0;i--){h=(h*1103515245+12345)>>>0;const j=h%(i+1);[r[i],r[j]]=[r[j],r[i]]}return r}
+function answer(qEl,oi){
+  const l=LESSONS.find(x=>x.id===quizState.id),qi=+qEl.dataset.q,q=l.quiz[qi];
+  if(qi in quizState.ans)return;
+  quizState.ans[qi]=oi===q[2];
+  qEl.querySelectorAll('button').forEach(b=>{const o=+b.dataset.o;if(o===q[2])b.classList.add('right');else if(o===oi)b.classList.add('wrong');b.disabled=true});
+  const ex=qEl.querySelector('.exp');ex.textContent=(oi===q[2]?'Correct. ':'Not quite. ')+(q[3]||'');ex.hidden=false;
+  if(Object.keys(quizState.ans).length===l.quiz.length){
+    const sc=Object.values(quizState.ans).filter(Boolean).length;
+    P.les[l.id]=Math.max(P.les[l.id]||0,sc);save();
+    $('qScore').innerHTML='<div class="score">'+sc+' of '+l.quiz.length+' right. Lesson done \u2713</div>';
+  }
+}
+function pyList(){
+  $('exList').innerHTML=EX.map((x,i)=>'<a class="li'+(P.ex[x.id]?' done':'')+'" href="#ex-'+x.id+'"><span class="n">'+(P.ex[x.id]?'\u2713':i+1)+'</span><span><b>'+x.t+'</b><small><code>'+x.fn+'()</code></small></span><span class="chev">\u203a</span></a>').join('');
+}
+let curEx=null;
+function exView(id){
+  const i=EX.findIndex(x=>x.id===id),x=EX[i];if(!x)return go('python');curEx=x;
+  $('barT').textContent=(i+1)+'. '+x.t;
+  $('exBody').innerHTML='<div class="card" style="margin-top:14px"><p style="margin:0">'+x.task+'</p></div>'
+   +'<h2 style="margin-top:18px">Your code</h2><textarea class="ed" id="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>'
+   +'<div class="btns"><button id="run">Run tests</button><button class="ghost" id="hintB">Hint</button><button class="ghost" id="solB">Solution</button><button class="ghost" id="resetB">Reset</button></div>'
+   +'<p class="status" id="st"></p><div id="hintBox"></div><div class="out" id="out"></div>'
+   +'<div class="nav2">'+(i>0?'<a href="#ex-'+EX[i-1].id+'"><button class="ghost">\u2039 Previous</button></a>':'')+(i<EX.length-1?'<a href="#ex-'+EX[i+1].id+'"><button class="ghost">Next \u203a</button></a>':'')+'</div>';
+  $('ed').value=P.code[x.id]||x.start;
+  $('st').textContent=engineText();
+}
+async function runTests(){
+  const x=curEx,code=$('ed').value;P.code[x.id]=code;save();
+  $('out').innerHTML='';$('hintBox').innerHTML='';$('run').disabled=true;$('st').textContent=engine==='ready'?'Running\u2026':engineText()||'Running\u2026';
+  const r=await runPy(code,x.tests);
+  $('run').disabled=false;$('st').textContent='';
+  let h='';
+  if(r.error)h+='<div class="t no"><b>Your code raised an error</b><pre class="term" style="margin-top:6px;background:transparent;padding:0">'+esc(r.error)+'</pre></div>';
+  h+=(r.results||[]).map(([c,exp,got,ok])=>'<div class="t '+(ok?'ok':'no')+'">'+(ok?'\u2713 ':'\u2717 ')+'<code>'+esc(c)+'</code>'+(ok?'':'<span class="d">expected '+esc(exp)+', got '+esc(got)+'</span>')+'</div>').join('');
+  if(r.output)h+='<pre class="term">'+esc(r.output)+'</pre>';
+  const all=(r.results||[]).length&&r.results.every(t=>t[3])&&!r.error;
+  if(all){P.ex[x.id]=1;save();h='<div class="score">All tests pass. Nice \u2713</div>'+h}
+  $('out').innerHTML=h;
+}
+function play(){ $('playStatus').textContent=engineText(); }
+async function playRun(){
+  $('playRun').disabled=true;$('playStatus').textContent=engine==='ready'?'Running\u2026':engineText();
+  const r=await runPy($('playEd').value,[]);
+  $('playRun').disabled=false;$('playStatus').textContent='';
+  const o=$('playOut');o.hidden=false;o.textContent=(r.output||'')+(r.error?(r.output?'\n':'')+r.error:'')||'(no output)';
+}
+function allCards(){return LESSONS.flatMap(l=>l.cards.map((c,i)=>({k:l.id+'-'+i,f:c[0],b:c[1],from:l.t})))}
+let deck=[],flip=false;
+function review(){
+  const cards=allCards();deck=shuffle(cards.filter(c=>!P.known[c.k]),String(Date.now()));flip=false;drawCard();
+}
+function drawCard(){
+  const cards=allCards(),kn=cards.filter(c=>P.known[c.k]).length;
+  $('revInfo').textContent=kn+' of '+cards.length+' known \u00b7 tap the card to flip';
+  const c=deck[0];
+  if(!c){$('fc').innerHTML='<div><b>All done \u2713</b><small>Reset to go through them again.</small></div>';$('fcBtns').hidden=true;return}
+  $('fcBtns').hidden=false;
+  $('fc').innerHTML=flip?'<div><p>'+esc(c.b)+'</p><small>'+esc(c.from)+'</small></div>':'<div><b>'+esc(c.f)+'</b><small>Tap to see the answer</small></div>';
+}
+async function offlineCheck(){
+  let shell=false,py=false;
+  try{const ks=await caches.keys();for(const k of ks){if(!k.startsWith('learn-'))continue;const c=await caches.open(k);if(await c.match('./index.html'))shell=true;if(await c.match('./py/pyodide.asm.wasm')&&await c.match('./py/python_stdlib.zip'))py=true}}catch(e){}
+  const row=(ok,l,n)=>'<p style="margin:0 0 8px"><b>'+(ok?'\u2705 ':'\u23f3 ')+l+'</b><br><span class="mut">'+n+'</span></p>';
+  $('offline').innerHTML=row(shell,'Lessons and flashcards',shell?'Saved on this phone':'Open once with internet, then close and reopen')
+   +row(py,'Python',py?'Saved on this phone (about 13 MB)':(engine==='loading'?'Downloading now\u2026':'Downloads the first time you run code with internet'))
+   +'<p class="mut" style="margin:0">'+(shell&&py?'Everything works offline.':'Do the steps above once while you have internet.')+'</p>';
+}
+
+/* ---------- routing ---------- */
+const TITLES={lessons:'How apps work',python:'Practise Python',review:'Flashcards',play:'Playground'};
+function go(h){location.hash=h}
+function route(){
+  const h=location.hash.slice(1)||'home';
+  let v=h,arg=null;
+  if(h.startsWith('lesson-')){v='lesson';arg=h.slice(7)}
+  else if(h.startsWith('ex-')){v='ex';arg=h.slice(3)}
+  if(!['home','lessons','lesson','python','ex','review','play'].includes(v))v='home';
+  document.querySelectorAll('[data-v]').forEach(s=>{s.hidden=s.dataset.v!==v});
+  $('bar').hidden=v==='home';
+  $('back').href=v==='lesson'?'#lessons':v==='ex'?'#python':'#home';
+  if(TITLES[v])$('barT').textContent=TITLES[v];
+  if(v==='home')home();else if(v==='lessons')lessons();else if(v==='lesson')lesson(arg);else if(v==='python')pyList();else if(v==='ex')exView(arg);else if(v==='review')review();else if(v==='play')play();
+  scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const ob=t.closest('.opts button');if(ob){answer(ob.closest('.q'),+ob.dataset.o);return}
+  if(t.id==='run'){runTests();return}
+  if(t.id==='hintB'){$('hintBox').innerHTML='<div class="hint">'+esc(curEx.hint)+'</div>';return}
+  if(t.id==='solB'){if(confirm('Show the solution? It replaces your code. Try the hint first!')){$('ed').value=curEx.sol;P.code[curEx.id]=curEx.sol;save()}return}
+  if(t.id==='resetB'){if(confirm('Reset to the starting code?')){$('ed').value=curEx.start;delete P.code[curEx.id];save();$('out').innerHTML=''}return}
+  if(t.id==='playRun'){playRun();return}
+  if(t.id==='playClear'){$('playOut').hidden=true;return}
+  if(t.closest('#fc')){flip=!flip;drawCard();return}
+  if(t.id==='fcGot'){const c=deck.shift();if(c){P.known[c.k]=1;save()}flip=false;drawCard();return}
+  if(t.id==='fcAgain'){const c=deck.shift();if(c)deck.push(c);flip=false;drawCard();return}
+  if(t.id==='fcReset'){e.preventDefault();P.known={};save();review();return}
+});
+document.addEventListener('keydown',e=>{
+  if(e.target.classList&&e.target.classList.contains('ed')&&e.key==='Tab'){e.preventDefault();const ta=e.target,s=ta.selectionStart;ta.setRangeText('    ',s,ta.selectionEnd,'end')}
+  if(e.target.id==='fc'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flip=!flip;drawCard()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='ed'&&curEx){P.code[curEx.id]=e.target.value;save()}});
+onEngine.push(()=>{const st=$('st');if(st&&!$('run')?.disabled)st.textContent=engineText();const ps=$('playStatus');if(ps&&!$('playRun').disabled)ps.textContent=engineText();if(!$('offline').closest('[hidden]'))offlineCheck()});
+
+route();
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{
+    // Fetch the Python files once in the background so they're saved for offline use.
+    if(navigator.onLine)Promise.all(['py/pyodide.mjs','py/pyodide.asm.mjs','py/pyodide.asm.wasm','py/python_stdlib.zip','py/pyodide-lock.json'].map(u=>fetch(u).catch(()=>{}))).then(()=>offlineCheck());
+    offlineCheck();
+  }).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>
