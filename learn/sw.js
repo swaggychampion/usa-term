@@ -1,6 +1,6 @@
 // Offline support for Learn. The app shell is saved on install;
 // the Python files (~13 MB) are saved the first time they're fetched.
-const VERSION = 'learn-v1';
+const VERSION = 'learn-v2';
 const SHELL = ['./', './index.html', './py-worker.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
