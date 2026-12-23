@@ -66,6 +66,7 @@ button.ghost{background:var(--soft);color:var(--ink)}
 <main>
 
 <section data-v="home">
+  <div id="dueAlerts"></div>
   <nav class="tiles" aria-label="Sections">
     <a class="tile" href="#schedule" style="--c:#f08a3c"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div><b>Schedule</b><span id="tSched"></span></a>
     <a class="tile" href="#timetable" style="--c:#4fb6e8"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M3.5 9h17M9.5 9v11M14.5 9v11"/></svg></div><b>Timetable</b><span id="tTT"></span></a>
@@ -307,6 +308,11 @@ button.row{cursor:pointer;min-height:64px}
 .chk input,.tick input{width:20px;height:20px;min-height:0;accent-color:var(--acc)}
 .tick{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:center;background:var(--sur);border-radius:14px;padding:10px 14px;min-height:52px;cursor:pointer}
 .tick.done span{text-decoration:line-through;color:var(--mut)}
+.tick small.due{display:block;font-size:13px;color:var(--mut)}
+.duea{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:center;background:var(--sur);border:2px solid var(--warn);border-radius:16px;padding:12px 14px;margin:0 0 14px;cursor:pointer}
+.duea input{width:20px;height:20px;min-height:0;accent-color:var(--warn)}
+.duea b{display:block;color:var(--warn);font-size:14px;font-weight:600;margin-bottom:2px}
+.duea span{display:block;font-size:15px}.duea small{display:block;font-size:13px;color:var(--mut);margin-top:2px}
 .trow{grid-template-columns:28px minmax(0,1fr) auto}
 </style>
 <section data-v="hunt" hidden>
@@ -493,7 +499,7 @@ const CHK=[
 ['c10','Get a bike and a solid lock'],
 ['c11','Add your classes to the Timetable']]],
 ['By 15 Jan, 11:59 pm PT',[
-['c12','Fees paid, classes added, 10-day drops done']]],
+['c12','Fees paid on Aggie Bill (US$1,620), classes added, 10-day drops done','2027-01-15T23:59:00-08:00','Fri 15 Jan, 11:59 pm PT']]],
 ['Before you leave · by 12 Apr',[
 ['c13','Book your flight home'],
 ['c14','Confirm your final exam dates (finals 15 to 19 Mar)'],
@@ -602,8 +608,17 @@ function homeInfo(){
   $('aroundHome').innerHTML=h?'<h2 style="margin-top:18px">Home</h2><div class="card"><h3 style="font-size:16px">'+esc(h)+'</h3><a href="'+esc(mapUrl(h))+'" target="_blank" rel="noopener">Open in Maps</a></div>':'';
   for(const [id,k] of [['homeAddr','home'],['flyDate','fly'],['leaveDate','leave']]){const e=$(id);if(document.activeElement!==e)e.value=S.set[k]||''}
 }
+// Deadline alerts: a To-do item with a due date shows on Home from 7 days before until it's ticked.
+const WEEK=7*864e5;
+function dueAlerts(now){
+  const list=[];
+  for(const g of CHK)for(const x of g[1]){if(!x[2]||S.ticks[x[0]])continue;const due=new Date(x[2]).getTime();if(now.getTime()>=due-WEEK)list.push([x,due])}
+  list.sort((a,b)=>a[1]-b[1]);
+  return list.map(([x,due])=>{const ms=due-now.getTime(),d=Math.ceil(ms/864e5);const head=ms<0?'Overdue':d<=1?(ms<36e5*24?'Due within 24 hours':'Due tomorrow'):'Due in '+d+' days';return '<label class="duea"><input type="checkbox" data-tick="'+x[0]+'" aria-label="Mark done"><div><b>'+head+'</b><span>'+x[1]+'</span><small>'+(x[3]||'')+' \u00b7 tick when done</small></div></label>'}).join('');
+}
 function homeView(){
   const t=today(),now=new Date(),up=evs().filter(e=>e.date>=t);
+  $('dueAlerts').innerHTML=dueAlerts(now);
   $('cdDate').textContent=DOWL[now.getDay()]+', '+now.getDate()+' '+MONL[now.getMonth()];
   let big;
   if(!FLY||!LEAVE)big='Add your dates in Information';
@@ -743,7 +758,7 @@ function huntView(){
   }).join('');
 }
 function todoView(){
-  $('chk').innerHTML=CHK.map(g=>{const n=g[1].filter(x=>S.ticks[x[0]]).length;return '<h2>'+g[0]+' <span class="mut">'+n+'/'+g[1].length+'</span></h2><div class="list">'+g[1].map(x=>'<label class="tick'+(S.ticks[x[0]]?' done':'')+'"><input type="checkbox" data-tick="'+x[0]+'"'+(S.ticks[x[0]]?' checked':'')+'><span>'+x[1]+'</span></label>').join('')+'</div>'}).join('');
+  $('chk').innerHTML=CHK.map(g=>{const n=g[1].filter(x=>S.ticks[x[0]]).length;return '<h2>'+g[0]+' <span class="mut">'+n+'/'+g[1].length+'</span></h2><div class="list">'+g[1].map(x=>'<label class="tick'+(S.ticks[x[0]]?' done':'')+'"><input type="checkbox" data-tick="'+x[0]+'"'+(S.ticks[x[0]]?' checked':'')+'><span>'+x[1]+(x[3]?'<small class="due">Due '+x[3]+'</small>':'')+'</span></label>').join('')+'</div>'}).join('');
   const ts=items('todo').sort((a,b)=>(a.done?1:0)-(b.done?1:0)||(a.created||0)-(b.created||0));
   $('myTodos').innerHTML=ts.length?ts.map(i=>'<div class="tick trow'+(i.done?' done':'')+'"><input type="checkbox" data-tdone="'+esc(i.id)+'"'+(i.done?' checked':'')+' aria-label="Done"><span>'+esc(i.text)+'</span><button class="del" data-del="'+esc(i.id)+'" aria-label="Delete">\u00d7</button></div>').join(''):'<p class="mut">None yet.</p>';
 }
@@ -806,6 +821,7 @@ document.addEventListener('click',e=>{
   if(t.id==='shDel'){const id=cur;closeSheet();put('items',id,null);return}
 });
 addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeSheet()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 document.addEventListener('change',e=>{
   const t=e.target,d=t.dataset;
   if(d.tick)put('ticks',d.tick,t.checked?{id:d.tick,done:true}:null);
