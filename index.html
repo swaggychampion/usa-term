@@ -538,7 +538,10 @@ const FOOD=[
 {id:'japadog',name:'Japadog',city:'Vancouver',get:'Terimayo hot dog',note:'Japanese-style hot dogs, a Vancouver favourite.'}
 ];
 const HG=['Pok\u00e9mon','Shoes','Lego','Clothes','Other'];const ALWAYS=['Pok\u00e9mon','Shoes','Lego','Clothes'];const openG=new Set();
-const CATS=['Housing','Food','Transport','Shopping','Fun','Other'];
+const CATS=['Housing','Food','Transport','Shopping','Fun','Insurance & school','Other'];
+// Planned amounts used until you type your own (insurance US$1,308, admin fee, textbooks, supplies).
+const DEFPLAN={'Insurance & school':1700};
+const planOf=(c,cats)=>{const v=(cats||S.set.cats||{})[c];return +(v??DEFPLAN[c]??0)||0};
 const TITLES={info:'Information',schedule:'Schedule',timetable:'Timetable',budget:'Budget',bucket:'Bucket list',hunt:'Wishlist',todo:'To-do',around:'Getting around'};
 
 const S={items:{},ticks:{},ev:{},set:{rate:1.28,cats:{}}};
@@ -636,7 +639,7 @@ function homeView(){
   $('tSched').textContent=up.length?up[0].title:'Nothing coming up';
   const nc=items('class').length;
   $('tTT').textContent=nc?nc+(nc===1?' class':' classes')+' a week':'Add your classes';
-  const plan=CATS.reduce((s,c)=>s+(+(S.set.cats||{})[c]||0),0),spent=items('spend').reduce((s,i)=>s+(+i.amt||0),0);
+  const plan=CATS.reduce((s,c)=>s+planOf(c),0),spent=items('spend').reduce((s,i)=>s+(+i.amt||0),0);
   $('tBud').textContent=plan?usd0(spent)+' of '+usd0(plan):usd0(spent)+' spent';
   const sv=TRIPS.filter(x=>S.ticks['tr-'+x.id]).length+FOOD.filter(x=>S.ticks['fd-'+x.id]).length;
   $('tTravel').textContent=sv?sv+' saved':'Places and food';
@@ -695,12 +698,12 @@ function budgetView(){
   const sp=items('spend').sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.created||0)-(a.created||0));
   const cats=S.set.cats||{};
   const spentBy=c=>sp.filter(i=>i.cat===c).reduce((s,i)=>s+(+i.amt||0),0);
-  const plan=CATS.reduce((s,c)=>s+(+cats[c]||0),0),tot=sp.reduce((s,i)=>s+(+i.amt||0),0);
+  const plan=CATS.reduce((s,c)=>s+planOf(c,cats),0),tot=sp.reduce((s,i)=>s+(+i.amt||0),0);
   $('kpis').innerHTML='<div class="kpi"><span>Planned</span><b>'+(plan?usd0(plan):'\u2014')+'</b><i>'+(plan?sgd(plan):'Set amounts below')+'</i></div>'
     +'<div class="kpi"><span>Spent</span><b>'+usd(tot)+'</b><i>'+sgd(tot)+'</i></div>'
     +'<div class="kpi"><span>Left</span><b style="'+(plan&&tot>plan?'color:var(--warn)':'')+'">'+(plan?usd(plan-tot):'\u2014')+'</b><i>'+(plan?sgd(plan-tot):'')+'</i></div>';
   CATS.forEach(c=>{
-    const p=+cats[c]||0,s=spentBy(c),box=$('cb-'+c),inp=$('cat-'+c);
+    const p=planOf(c,cats),s=spentBy(c),box=$('cb-'+c),inp=$('cat-'+c);
     if(document.activeElement!==inp)inp.value=p||'';
     box.classList.toggle('over',p>0&&s>p);
     box.querySelector('.meter i').style.width=(p?Math.min(100,s/p*100):0).toFixed(1)+'%';
